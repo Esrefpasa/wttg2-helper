@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WTTG2 - Cheat Sheet</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0b0b0f;
+      color: #d1d5db;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .topbar {
+      background: #13131a;
+      border-bottom: 1px solid #1f1f2a;
+      padding: 12px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 16px; }
+    .topbar-left h1 {
+      color: #f87171;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .topbar-left .sub { color: #6b7280; font-size: 11px; letter-spacing: 1px; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .topbar-right a {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .topbar-right a:hover { color: #f87171; }
+    .topbar-right .sep { color: #374151; font-size: 13px; }
+    .lang-btn {
+      background: none;
+      border: 1px solid #374151;
+      color: #9ca3af;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .lang-btn:hover { border-color: #f87171; color: #f87171; }
+    .lang-btn.active { background: #f87171; border-color: #f87171; color: #0b0b0f; }
+    .wrapper { padding: 24px 32px; flex: 1; display: flex; gap: 24px; align-items: flex-start; }
+    .left-col { width: 340px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; }
+    .tenants-col { width: 260px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
+    .web-col { flex: 1; min-width: 280px; }
+    .tenants-col h3 { color: #fca5a5; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .tenants-filter { display: flex; gap: 4px; margin-bottom: 4px; }
+    .tenants-filter button { background: #1f1f2a; border: 1px solid #252533; border-radius: 3px; color: #6b7280; font-size: 9px; padding: 3px 8px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+    .tenants-filter button:hover { border-color: #f87171; color: #f87171; }
+    .tenants-filter button.active { background: #f87171; border-color: #f87171; color: #0b0b0f; }
+    .tenants-list { max-height: 70vh; overflow-y: auto; display: flex; flex-direction: column; gap: 1px; }
+    .tenants-list::-webkit-scrollbar { width: 4px; }
+    .tenants-list::-webkit-scrollbar-track { background: #0f0f15; }
+    .tenants-list::-webkit-scrollbar-thumb { background: #252533; border-radius: 2px; }
+    .tenant-row { display: flex; align-items: center; padding: 3px 8px; font-size: 11px; background: #0f0f15; border-radius: 3px; cursor: default; }
+    .tenant-row .tn { color: #9ca3af; flex: 1; }
+    .tenant-row .ta { color: #4b5563; font-family: Consolas, monospace; margin: 0 8px; }
+    .tenant-row .ts { font-size: 9px; font-weight: 600; padding: 1px 5px; border-radius: 3px; }
+    .tenant-row .ts.f { background: #1a0a2e; color: #c084fc; }
+    .tenant-row .ts.m { background: #0a1a2e; color: #60a5fa; }
+
+    #tipsFloat {
+      position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+      background: #13131a; border: 1px solid #1f1f2a; border-right: none;
+      border-radius: 8px 0 0 8px; padding: 12px 10px; width: 36px;
+      cursor: pointer; z-index: 999; transition: width 0.25s;
+      writing-mode: vertical-lr; text-orientation: mixed;
+      color: #fca5a5; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      user-select: none;
+    }
+    #tipsFloat:hover { width: 220px; writing-mode: horizontal-tb; padding: 16px; }
+    #tipsFloat:hover .tips-float-content { display: block; }
+    #tipsFloat .tips-float-content { display: none; }
+    #tipsFloat .tips-float-content ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+    #tipsFloat .tips-float-content li { color: #9ca3af; font-size: 11px; line-height: 1.4; padding-left: 12px; position: relative; }
+    #tipsFloat .tips-float-content li::before { content: '>'; position: absolute; left: 0; color: #4b5563; }
+    #tipsFloat .tips-float-content a { color: #f87171; text-decoration: none; }
+    #tipsFloat .tips-float-content a:hover { text-decoration: underline; }
+    #tipsFloat .tips-float-content .discord { color: #818cf8; font-family: Consolas, monospace; font-size: 11px; }
+    textarea#notepad {
+      width: 100%;
+      min-height: 40vh;
+      max-height: 50vh;
+      background: #13131a;
+      border: 1px solid #1f1f2a;
+      border-radius: 8px;
+      color: #d1d5db;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      padding: 16px;
+      resize: vertical;
+      outline: none;
+      line-height: 1.6;
+    }
+    textarea#notepad:focus { border-color: #f87171; }
+    textarea#notepad::placeholder { color: #4b5563; }
+    .main-area { flex: 1; }
+    .kc-bar {
+      background: #13131a; border-bottom: 1px solid #1f1f2a; padding: 6px 24px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      position: sticky; top: 52px; z-index: 99;
+    }
+    .kc-bar .kc-keys { display: flex; gap: 4px; align-items: center; }
+    .kc-field { display: flex; flex-direction: column; align-items: center; }
+    .kc-field label { color: #6b7280; font-size: 8px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+    .kc-field input {
+      background: #0b0b0f; border: 1px solid #252533; border-radius: 3px; color: #a5b4fc;
+      font-family: 'Consolas', monospace; font-size: 11px; padding: 3px 5px; width: 58px; text-align: center;
+      outline: none;
+    }
+    .kc-field input:focus { border-color: #f87171; }
+    .kc-out { display: flex; align-items: center; gap: 10px; }
+    .kc-combined { display: flex; align-items: center; gap: 6px; }
+    .kc-combined label { color: #6b7280; font-size: 8px; text-transform: uppercase; letter-spacing: 1px; }
+    .kc-combined input {
+      background: #0b0b0f; border: 1px solid #fbbf24; border-radius: 3px; color: #fbbf24;
+      font-family: 'Consolas', monospace; font-size: 12px; padding: 3px 8px; width: 180px; text-align: center;
+      cursor: pointer; letter-spacing: 1px; outline: none;
+    }
+    .kc-status { display: flex; gap: 6px; font-size: 10px; color: #6b7280; white-space: nowrap; }
+    .kc-status span { color: #4ade80; }
+    .kc-wikis { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+    .kc-wikis .kc-field input { width: 90px; }
+    .wl { background: #13131a; border: 1px solid #1f1f2a; border-radius: 8px; padding: 12px; }
+    .wl h3 { color: #fca5a5; font-size: 12px; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+    .wl-group { margin-bottom: 6px; }
+    .wl-group h4 { color: #6b7280; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; padding: 4px 6px; border-radius: 4px; transition: background 0.2s; }
+    .wl-group h4:hover { background: #1a1a24; color: #f87171; }
+    .wl-group h4 .count { color: #4b5563; margin-left: 4px; }
+    .wl-item { display: none; align-items: center; gap: 6px; padding: 3px 6px 3px 16px; font-size: 12px; cursor: pointer; border-radius: 3px; transition: background 0.2s; }
+    .wl-item:hover { background: #1a1a24; }
+    .wl-item.show { display: flex; }
+    .wl-detail.show { display: block; }
+    .wl-item .name { color: #9ca3af; flex: 1; }
+    .wl-item .name:hover { color: #f87171; }
+    .wl-item .lock { color: #4b5563; font-size: 10px; }
+    .wl-item .lock.open { color: #4ade80; }
+    .wl-item .mark { display: none; align-items: center; gap: 4px; margin-left: auto; }
+    .wl-item.show .mark { display: flex; }
+    .mark-btn { background: none; border: 1px solid #252533; border-radius: 3px; cursor: pointer; font-size: 10px; padding: 2px 5px; color: #4b5563; line-height: 1; transition: all 0.2s; }
+    .mark-btn:hover { border-color: #f87171; }
+    .mark-btn.on { border-color: #4ade80; color: #4ade80; background: #0a1a0a; }
+    .mark-btn.key-on { border-color: #fbbf24; color: #fbbf24; background: #1a1500; }
+    .wl-detail { display: none !important; padding: 8px 6px 8px 16px; font-size: 11px; color: #6b7280; background: #0f0f15; border-radius: 4px; margin: 2px 0 4px; }
+    .wl-detail.show { display: block !important; }
+    .wl-detail .row { display: flex; justify-content: space-between; padding: 2px 0; }
+    .wl-detail .row span:last-child { color: #d1d5db; }
+    .wl-detail input { background: #0b0b0f; border: 1px solid #252533; border-radius: 3px; color: #a5b4fc; font-family: 'Consolas', monospace; font-size: 11px; padding: 3px 6px; width: 100%; margin-top: 4px; outline: none; }
+    .wl-detail input:focus { border-color: #f87171; }
+    .wl-detail input.filled { border-color: #4ade80; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #4b5563;
+      border-top: 1px solid #1f1f2a;
+      padding: 20px;
+    }
+    @media (max-width: 900px) {
+      .wrapper { flex-wrap: wrap; }
+      .left-col { width: 100%; }
+      .tenants-col { width: 100%; }
+      .tenants-list { max-height: 40vh; }
+      .web-col { width: 100%; min-width: 0; }
+    }
+    @media (max-width: 700px) {
+      .topbar { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+      .topbar .sub { display: none; }
+      .wrapper { padding: 16px; }
+      .left-col { width: 100%; }
+      .tenants-col { width: 100%; }
+      .tenants-list { max-height: 30vh; }
+      .web-col { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>WTTG2 CHEAT SHEET</h1>
+      <p class="sub" id="top-sub">github.com/Esrefpasa</p>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html" id="nav-home">Home</a>
+      <span class="sep">|</span>
+      <a href="guide.html" id="nav-guide">Guide</a>
+      <span class="sep">|</span>
+      <button class="lang-btn" id="lang-en">EN</button>
+      <button class="lang-btn" id="lang-tr">TR</button>
+      <button class="lang-btn" id="resetBtn" style="color:#f87171;">↺</button>
+    </div>
+  </div>
+
+  <div class="kc-bar">
+    <div class="kc-keys">
+      <div class="kc-field"><label>1</label><input id="kc1" oninput="kcUpdate()"></div>
+      <div class="kc-field"><label>2</label><input id="kc2" oninput="kcUpdate()"></div>
+      <div class="kc-field"><label>3</label><input id="kc3" oninput="kcUpdate()"></div>
+      <div class="kc-field"><label>4</label><input id="kc4" oninput="kcUpdate()"></div>
+      <div class="kc-field"><label>5</label><input id="kc5" oninput="kcUpdate()"></div>
+      <div class="kc-field"><label>6</label><input id="kc6" oninput="kcUpdate()"></div>
+      <div class="kc-field"><label>7</label><input id="kc7" oninput="kcUpdate()"></div>
+      <div class="kc-field"><label>8</label><input id="kc8" oninput="kcUpdate()"></div>
+    </div>
+    <div class="kc-out">
+      <div class="kc-combined">
+        <label>Combined</label>
+        <input id="kcCombined" readonly onclick="this.select()" placeholder="---">
+      </div>
+      <div class="kc-status">
+        <span id="kcCount">0/8</span>
+        <span id="kcReady" style="color:#6b7280;">Not ready</span>
+      </div>
+    </div>
+    <div class="kc-wikis">
+      <div class="kc-field"><label>W1</label><input id="wiki1" oninput="wikiSave()"></div>
+      <div class="kc-field"><label>W2</label><input id="wiki2" oninput="wikiSave()"></div>
+      <div class="kc-field"><label>W3</label><input id="wiki3" oninput="wikiSave()"></div>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <div class="left-col">
+      <textarea id="notepad" placeholder="" data-en="Type your notes here..." data-tr="Notlarınızı yazın..."></textarea>
+      <div id="wifiList"></div>
+    </div>
+    <div class="tenants-col">
+      <h3>Tenants</h3>
+      <div class="tenants-filter" id="tenantFilter"></div>
+      <div class="tenants-list" id="tenantList"></div>
+    </div>
+    <div class="web-col" id="webCol">
+      <div id="webList"></div>
+    </div>
+  </div>
+
+  <div id="tipsFloat">TIPS<div class="tips-float-content" id="tipsFloatContent"></div></div>
+
+  <div id="cpModal" onclick="closeCpModal(event)" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:999;">
+    <div style="position:relative;width:95%;height:95%;margin:2.5vh auto;">
+      <button onclick="document.getElementById('cpModal').style.display='none'" style="position:absolute;top:-36px;right:0;background:none;border:none;color:#f87171;font-size:26px;cursor:pointer;z-index:10;">&times;</button>
+      <div id="cpNav" style="position:absolute;top:-30px;left:0;display:flex;gap:8px;z-index:10;"></div>
+      <iframe id="cpFrame" style="width:100%;height:100%;border:2px solid #1f1f2a;border-radius:8px;background:#fff;display:none;"></iframe>
+      <img id="cpImg" style="max-width:100%;max-height:100%;margin:0 auto;display:none;border-radius:8px;border:2px solid #1f1f2a;">
+    </div>
+  </div>
+  <footer>WTTG2 Cheat Sheet</footer>
+
+  <script>
+    const lang = {
+      current: localStorage.getItem('wttg2-lang') || 'en',
+      set(l) { this.current = l; localStorage.setItem('wttg2-lang', l); renderAll(); }
+    };
+    const i18n = {
+      topSub: { en: 'github.com/Esrefpasa', tr: 'github.com/Esrefpasa' },
+      navHome: { en: 'Home', tr: 'Ana Sayfa' },
+      navGuide: { en: 'Guide', tr: 'Rehber' },
+    };
+    function t(key) { return i18n[key]?.[lang.current] || i18n[key]?.en || key; }
+
+    const notepad = document.getElementById('notepad');
+
+    notepad.value = localStorage.getItem('wttg2-notes') || '';
+
+    let saveTimer;
+    notepad.addEventListener('input', () => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        localStorage.setItem('wttg2-notes', notepad.value);
+      }, 300);
+    });
+
+    function kcLoad() {
+      for (let i = 1; i <= 8; i++) {
+        const el = document.getElementById('kc' + i);
+        const val = localStorage.getItem('wttg2-kc' + i);
+        if (val) el.value = val;
+      }
+      kcUpdate();
+    }
+    function kcClean(s) {
+      return s.replace(/^\d+\s*-\s*/, '').trim();
+    }
+    function kcUpdate() {
+      let combined = '', count = 0;
+      const l = lang.current;
+      for (let i = 1; i <= 8; i++) {
+        const raw = document.getElementById('kc' + i).value;
+        const v = kcClean(raw);
+        if (v) { combined += v; count++; }
+        if (raw !== v) document.getElementById('kc' + i).value = v;
+        localStorage.setItem('wttg2-kc' + i, v);
+      }
+      document.getElementById('kcCombined').value = combined || '---';
+      document.getElementById('kcCount').textContent = count + '/8 ' + (l==='tr'?'anahtar':'keys');
+      const ready = document.getElementById('kcReady');
+      if (count === 8) {
+        ready.textContent = l==='tr'?'Hazır!':'Ready!';
+        ready.style.color = '#4ade80';
+        localStorage.setItem('wttg2-combined', combined);
+      } else {
+        ready.textContent = (l==='tr'?count+' / 8 girildi':count+' of 8 entered');
+        ready.style.color = '#6b7280';
+      }
+    }
+
+    const wifiNetworks = {
+      free: { title: { en: 'Free Networks', tr: 'Ücretsiz Ağlar' }, cols: ['Name', 'Rng', 'Track (s)', 'Chance', 'Ping'], list: [
+        ['TP-LINK_8907_5G',1,977,'88%',70],['TC8717T10',1,443,'82%',77],['DDW35363',1,482,'89%',80],
+        ['FreeWifi7899',2,522,'75%',78],['doody',1,630,'70%',60],['FreeWifiNoVirus',3,310,'95%',70]
+      ]},
+      wep: { title: { en: 'WEP Networks', tr: 'WEP Ağları' }, cols: ['Name', 'Rng', 'Track (s)', 'Chance', 'Port'], list: [
+        ['SSWIFI',1,376,'83%','260-300'],['D59709',1,312,'65%','600-750'],['PWF1382445',1,543,'65%','500-675'],
+        ['Chanyia',3,477,'70%','350-550'],['Flter',1,565,'85%','900-975'],['SuddenLink990',1,720,'60%','485-715'],
+        ['WIFIAF1A5D',1,675,'85%','455-520'],['tedata',3,674,'69%','145-210'],['mycci7471',3,705,'74%','375-830']
+      ]},
+      wpa: { title: { en: 'WPA Networks', tr: 'WPA Ağları' }, cols: ['Name', 'Rng', 'Track (s)', 'Chance'], list: [
+        ['DA3CHICKZ',1,401,'48%'],['UAPPY-FI',1,484,'49%'],['Khaled',1,541,'63%'],
+        ['NetflxnChillByMyself',1,820,'40%'],['DevShareTWO',1,726,'44%'],['WIRELESSNET2',2,550,'63%'],
+        ['FBI Survellance Van',1,645,'65%'],['Ataua',1,786,'50%'],['swsecure',3,626,'56%'],
+        ['ali',1,464,'46%'],['SENDemo',1,634,'54%']
+      ]},
+      wpa2: { title: { en: 'WPA2 Networks', tr: 'WPA2 Ağları' }, cols: ['Name', 'Rng', 'Track (s)', 'Chance'], list: [
+        ['Ethical_Hacker',1,1038,'29%'],['YDidIOrderThisWater',1,861,'29%'],['SnuffBox',1,1185,'26%'],
+        ['MaxiumBlack',1,710,'43%'],['Bring Beer to 504',1,969,'36%'],['KPN Fon',1,749,'35%'],
+        ['SilenceOfTheLANS',2,765,'43%'],['DrAdelDink',3,870,'35%'],['TellMyWifiLoveHer',1,848,'26%'],
+        ['PHATCLOUD5',1,1029,'30%'],['RideThisCrazyWave',3,774,'28%'],['WINSLOWS',1,592,'45%'],
+        ['JonesLaw',1,745,'41%'],['Big Dave Network',3,791,'32%'],['DOSNET',3,1500,'5%']
+      ]},
+      secret: { title: { en: 'Secret Networks', tr: 'Gizli Ağlar' }, cols: ['Name', 'Lv', 'Track (s)', 'Chance'], list: [
+        ['DonaldsWifi',2,824,'65%'],['Hidden Network',3,743,'21%']
+      ]}
+    };
+
+    function wifiRender() {
+      const l = lang.current;
+      const el = document.getElementById('wifiList');
+      const tit = (l === 'tr') ? { free: 'Ücretsiz Ağlar', wep: 'WEP Ağları', wpa: 'WPA Ağları', wpa2: 'WPA2 Ağları', secret: 'Gizli Ağlar' } : { free: 'Free Networks', wep: 'WEP Networks', wpa: 'WPA Networks', wpa2: 'WPA2 Networks', secret: 'Secret Networks' };
+      const pwL = (l === 'tr') ? 'Şifre' : 'Password';
+      let html = '<div class="wl"><h3>' + (l==='tr'?'WiFi Ağları':'WiFi') + '</h3>';
+      Object.keys(wifiNetworks).forEach(key => {
+        const net = wifiNetworks[key];
+        html += `<div class="wl-group"><h4 onclick="wlToggle(this)">${tit[key]} <span class="count">(${net.list.length})</span></h4>`;
+        net.list.forEach(row => {
+          const id = 'pw_' + row[0].replace(/[^a-zA-Z0-9]/g, '_');
+          const saved = localStorage.getItem('wttg2-' + id) || '';
+          const extra = net.cols.slice(1);
+          let info = `<div class="row"><span>Rng</span><span>${row[1]}</span></div>
+            <div class="row"><span>Track</span><span>${row[2]}s</span></div>
+            <div class="row"><span>Chance</span><span>${row[3]}</span></div>`;
+          if (row[4]) info += `<div class="row"><span>${net.cols[4]}</span><span>${row[4]}</span></div>`;
+          info += `<div style="margin-top:6px;"><label style="font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:1px;">${pwL}</label>
+            <input id="${id}" value="${saved}" oninput="pwSave('${id}')" ${saved ? 'class="filled"' : ''}></div>`;
+          html += `<div class="wl-item" onclick="wlDetail(this)"><span class="name">${row[0]}</span></div>
+            <div class="wl-detail">${info}</div>`;
+        });
+        html += '</div>';
+      });
+      html += '</div>';
+      el.innerHTML = html;
+    }
+
+    const webData = {
+      always: {
+        title: { en: 'Always Available (49)', tr: 'Her Zaman Açık (49)' },
+        sites: [
+          'Bug Friendly','Cleaning Services','Cry Bitch','Don\'t Waste It','Drone Spy','EnCrave',
+          'Evidence Locker','Evil Collection','Eye','Father Donald','Foot Doctor','Forgive Me',
+          'Fortune Cookie','Grandma\'s Fantasy','Heirloom','Hidden Pleasures','I Love Cats','Is Evil',
+          'Keep Sake','Kill For Me','Milk Supply','Mortal Masks','Mutilation','My Gut','Myriad',
+          'Oneless','Order Of Nine','Panty Sales','Pay To Rape','Red Triangle','Scream Bitch',
+          'Share Your Genitals','St Louis Arch','Thanks For Visiting','The Black Waves','The Bomb Maker',
+          'The Doll Maker','The End Of NY','The Granddaddy','The Grey','The Hall','The Light Within',
+          'The Loogaroo','THE MAGISTRI','The Prey','The Rule of Three','Vacation','Warehouse 33','We Rock'
+        ]
+      },
+      timed: {
+        title: { en: 'Time-Restricted', tr: 'Saatli Siteler' },
+        sites: [
+          { name: 'IAMHERE', time: ':00 - :14' },
+          { name: 'Borrow My Daughter', time: ':00 - :29' },
+          { name: 'Deep Journal', time: ':00 - :29' },
+          { name: 'YOU THERE?', time: ':00 - :29' },
+          { name: 'Ave Satan', time: ':30 - :44' },
+          { name: 'Fifty Seven', time: ':30 - :44' },
+          { name: 'Number Station', time: ':30 - :44' },
+          { name: 'Your Data', time: ':30 - :44' },
+          { name: 'THANATOS', time: ':45 - :59' },
+          { name: 'Little Friends', time: ':45 - :59' },
+          { name: 'Brutal Underground', time: ':30 - :59' }
+        ]
+      }
+    };
+
+    function webRender() {
+      const l = lang.current;
+      const el = document.getElementById('webList');
+      const keyL = (l === 'tr') ? 'Anahtar' : 'Key';
+      const noteL = (l === 'tr') ? 'Not' : 'Note';
+      let html = '<div class="wl"><h3>Websites</h3>';
+      // Time-restricted first (top)
+      html += `<div class="wl-group"><h4 onclick="wlToggle(this)">${webData.timed.title[l]} <span class="count">(${webData.timed.sites.length})</span></h4>`;
+      webData.timed.sites.forEach(s => {
+        const safe = s.name.replace(/[^a-zA-Z0-9]/g, '_');
+        const srch = localStorage.getItem('wttg2-srch_'+safe) === '1';
+        const keyf = localStorage.getItem('wttg2-keyf_'+safe) === '1';
+        html += `<div class="wl-item"><span class="name" onclick="openTimedPage('${safe}')">${s.name}</span>
+          <span style="color:#fbbf24;font-family:Consolas,monospace;font-size:10px;">${s.time}</span>
+          <span class="mark"><button class="mark-btn${srch?' on':''}" onclick="event.stopPropagation();toggleMark('srch','${safe}')">${l==='tr'?'Ara':'🔍'}</button><button class="mark-btn${keyf?' key-on':''}" onclick="event.stopPropagation();toggleMark('keyf','${safe}')">${l==='tr'?'Anaht':'🔑'}</button></span></div>`;
+      });
+      html += '</div>';
+      // Always-available second
+      html += `<div class="wl-group"><h4 onclick="wlToggle(this)">${webData.always.title[l]} <span class="count">(${webData.always.sites.length})</span></h4>`;
+      webData.always.sites.forEach(s => {
+        const safe = s.replace(/[^a-zA-Z0-9]/g, '_');
+        const key = localStorage.getItem('wttg2-webkey_'+safe) || '';
+        const note = localStorage.getItem('wttg2-webnote_' + safe) || '';
+        const srch = localStorage.getItem('wttg2-srch_'+safe) === '1';
+        const keyf = localStorage.getItem('wttg2-keyf_'+safe) === '1';
+        html += `<div class="wl-item"><span class="name" onclick="wlDetail(this.parentNode)">${s}</span>
+          <span class="mark"><button class="mark-btn${srch?' on':''}" onclick="event.stopPropagation();toggleMark('srch','${safe}')">${l==='tr'?'Ara':'🔍'}</button><button class="mark-btn${keyf?' key-on':''}" onclick="event.stopPropagation();toggleMark('keyf','${safe}')">${l==='tr'?'Anaht':'🔑'}</button></span></div>
+          <div class="wl-detail">
+            <div class="row"><span>${keyL}</span><span><input id="webkey_${safe}" value="${key}" oninput="localStorage.setItem('wttg2-webkey_'+this.id.replace('webkey_',''),this.value)" style="width:100%;background:#0b0b0f;border:1px solid #252533;border-radius:3px;color:#a5b4fc;font-family:Consolas,monospace;font-size:11px;padding:3px 6px;outline:none;"></span></div>
+            <div class="row" style="flex-direction:column;gap:4px;"><span>${noteL}</span><input id="webnote_${safe}" value="${note}" oninput="localStorage.setItem('wttg2-webnote_'+this.id.replace('webnote_',''),this.value)" style="width:100%;background:#0b0b0f;border:1px solid #252533;border-radius:3px;color:#d1d5db;font-size:11px;padding:3px 6px;outline:none;"></div>
+            <div style="margin-top:6px;"><button onclick="openSitePage('${safe}')" style="width:100%;background:#1f1f2a;border:1px solid #374151;border-radius:4px;color:#9ca3af;font-family:inherit;font-size:11px;padding:6px;cursor:pointer;">${l==='tr'?'Sayfayı Aç':'Open Page'}</button></div>
+          </div>`;
+      });
+      html += '</div></div>';
+      el.innerHTML = html;
+    }
+
+    function toggleMark(type, safe) {
+      const key = 'wttg2-' + type + '_' + safe;
+      const on = localStorage.getItem(key) === '1';
+      localStorage.setItem(key, on ? '0' : '1');
+      webRender();
+    }
+    function wlToggle(h) {
+      const g = h.parentNode;
+      const items = g.querySelectorAll('.wl-item');
+      const isOpen = items.length > 0 && items[0].classList.contains('show');
+      items.forEach(el => el.classList.toggle('show', !isOpen));
+    }
+    const sitePageMap = {
+      'Bug Friendly': ['bugfriendly.html','bugfriendly2.html','bugfriendly3.html','bugfriendly4.html','bugfriendly5.html'],
+      'Cleaning Services': ['cleaningservices1.html','cleaningservices2.html','cleaningservices3.html'],
+      'Cry Bitch': ['crybitch.html','crybitch2.html'],
+      "Don't Waste It": ['dontwasteit.html','dontwasteit2.html','dontwasteit3.html'],
+      'Drone Spy': ['dronespy.html','dronespy2.html','dronespy3.html'],
+      'EnCrave': ['encrave1.html','encrave2.html'],
+      'Evidence Locker': ['evidencelocker1.html','evidencelocker2.html','evidencelocker3.html','evidencelocker4.html','evidencelocker5.html'],
+      'Evil Collection': ['123.html','124.html','125.html','126.html','127.html','128.html','132.html'],
+      'Eye': ['eye.html'],
+      'Foot Doctor': ['136.html','137.html','138.html','139.html'],
+      'Forgive Me': ['140.html','141.html'],
+      'Fortune Cookie': ['142.html'],
+      "Grandma's Fantasy": ['143.html','144.html'],
+      'Heirloom': ['145.html','146.html','147.html','148.html','149.html','150.html','151.html','152.html'],
+      'Hidden Pleasures': ['153.html','154.html','155.html','156.html','157.html','158.html','159.html','160.html','161.html','162.html'],
+      'I Love Cats': ['163.html','164.html','165.html'],
+      'Is Evil': ['166.html'],
+      'Kill For Me': ['168.html','169.html','170.html'],
+      'Keep Sake': ['167.html'],
+      'Milk Supply': ['171.html','172.html'],
+      'Mortal Masks': ['173.html','174.html','175.html'],
+      'Mutilation': ['176.html','177.html','178.html','179.html'],
+      'My Gut': ['180.html','181.html','182.html','183.html','184.html'],
+      'Myriad': ['185.html'],
+      'Oneless': ['186.html'],
+      'Pay To Rape': ['190.html','191.html','192.html'],
+      'Scream Bitch': [],
+      'Share Your Genitals': ['195.html'],
+      'Thanks For Visiting': ['200.html','201.html','202.html','203.html','204.html','205.html','206.html','207.html','208.html','209.html','210.html','211.html','212.html'],
+      'The Bomb Maker': ['214.html'],
+      'The Doll Maker': ['215.html','216.html'],
+      'The End Of NY': ['217.html'],
+      'The Granddaddy': ['218.html','219.html','220.html'],
+      'The Grey': ['222.html','223.html','224.html','225.html','226.html'],
+      'The Hall': ['227.html'],
+      'The Light Within': ['228.html','229.html'],
+      'The Loogaroo': ['230.html'],
+      'The Prey': ['235.html'],
+      'The Rule of Three': ['236.html'],
+      'Vacation': ['237.html'],
+      'Warehouse 33': ['238.html','239.html','240.html','241.html'],
+      'We Rock': ['242.html'],
+      'Ave Satan': ['avesatan.html'],
+      'Borrow My Daughter': ['borrowmydaughter.html','244.html'],
+      'Brutal Underground': ['brutalunderground.html','brutalundergroundsignup.html'],
+      'Deep Journal': ['245.html','246.html','247.html'],
+      'Little Friends': ['253.html'],
+      'Number Station': ['250.html'],
+      'Your Data': ['251.html'],
+      'Father Donald': ['fatherdonalds1.png','fatherdonalds2.png','134.html','135.html'],
+      'Order Of Nine': ['orderofnine1.png','orderofnine2.png','187.html','188.html'],
+      'Panty Sales': ['pantysales.png'],
+      'Red Triangle': ['redtriangle.png'],
+      'St Louis Arch': ['196.html','197.html','198.html','199.html'],
+      'The Black Waves': ['theblackwaves.png','213.html'],
+      'THE MAGISTRI': ['magistri1.png','magistri2.png','magistri3.png','magistri4.png'],
+      'Don\'t Waste It': ['dontwasteit.html','dontwasteit2.html','dontwasteit3.html'],
+      'Grandma\'s Fantasy': ['143.html','144.html'],
+      'Fifty Seven': ['fiftyseven.png'],
+      'THANATOS': ['thanatos.png'],
+    };
+
+    let cpPages = [], cpPageIdx = 0;
+    function openSitePage(safe) {
+      const nameEl = document.querySelector('#webkey_' + safe);
+      if (!nameEl) return;
+      const row = nameEl.closest('.wl-detail');
+      if (!row) return;
+      const nameSpan = row.previousElementSibling?.querySelector('.name');
+      if (!nameSpan) return;
+      const siteName = nameSpan.textContent.trim();
+      cpPages = sitePageMap[siteName] || [];
+      cpPageIdx = 0;
+      const modal = document.getElementById('cpModal');
+      const frame = document.getElementById('cpFrame');
+      const img = document.getElementById('cpImg');
+      if (cpPages.length > 0) {
+        showCpFile(cpPages[0]);
+      } else {
+        cpShowNothing(siteName);
+      }
+      modal.style.display = 'block';
+      updateCpNav();
+    }
+    function updateCpNav() {
+      const nav = document.getElementById('cpNav');
+      if (cpPages.length <= 1) { nav.innerHTML = ''; return; }
+      nav.innerHTML = cpPages.map((_, i) =>
+        `<button onclick="cpGoTo(${i})" style="background:${i===cpPageIdx?'#f87171':'#1f1f2a'};border:none;color:${i===cpPageIdx?'#0b0b0f':'#9ca3af'};font-size:11px;padding:2px 10px;border-radius:3px;cursor:pointer;font-family:inherit;">${i+1}</button>`
+      ).join('');
+    }
+    function showCpFile(file) {
+      const frame = document.getElementById('cpFrame');
+      const img = document.getElementById('cpImg');
+      img.style.display = 'none';
+      frame.style.display = 'none';
+      frame.src = '';
+      img.src = '';
+      const url = 'Assets/clickpoints/' + file + '?t=' + Date.now();
+      if (file.endsWith('.png')) {
+        img.src = url;
+        img.style.display = 'block';
+      } else {
+        frame.src = url;
+        frame.style.display = 'block';
+      }
+    }
+    function cpShowNothing(name) {
+      const frame = document.getElementById('cpFrame');
+      const img = document.getElementById('cpImg');
+      img.style.display = 'none';
+      frame.style.display = 'block';
+      frame.srcdoc = '<html><body style="background:#0b0b0f;color:#6b7280;display:flex;align-items:center;justify-content:center;font-family:sans-serif;font-size:14px;">No page file for ' + (name || 'this site') + '</body></html>';
+    }
+    function cpGoTo(i) {
+      cpPageIdx = i;
+      showCpFile(cpPages[i]);
+      updateCpNav();
+    }
+    function openTimedPage(safe) {
+      const nameMap = {
+        'IAMHERE': null, 'Borrow_My_Daughter': 'Borrow My Daughter', 'Deep_Journal': 'Deep Journal',
+        'YOU_THERE': null, 'Ave_Satan': 'Ave Satan', 'Fifty_Seven': 'Fifty Seven',
+        'Number_Station': 'Number Station', 'Your_Data': 'Your Data',
+        'THANATOS': 'THANATOS', 'Little_Friends': 'Little Friends', 'Brutal_Underground': 'Brutal Underground'
+      };
+      const realName = nameMap[safe];
+      const modal = document.getElementById('cpModal');
+      cpPages = (realName && sitePageMap[realName]) ? sitePageMap[realName] : [];
+      cpPageIdx = 0;
+      if (cpPages.length > 0) {
+        showCpFile(cpPages[0]);
+      } else {
+        cpShowNothing(realName || safe);
+      }
+      modal.style.display = 'block';
+      updateCpNav();
+    }
+
+    function closeCpModal(e) {
+      if (e.target === e.currentTarget) document.getElementById('cpModal').style.display = 'none';
+    }
+
+    function wlDetail(item) {
+      const detail = item.nextElementSibling;
+      if (detail && detail.classList.contains('wl-detail')) {
+        detail.classList.toggle('show');
+      }
+    }
+    function pwSave(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const v = el.value;
+      localStorage.setItem('wttg2-' + id, v);
+      el.classList.toggle('filled', v.length > 0);
+    }
+
+    const tenantData = [
+      ['Addyson Pearson',32,'M'],['Alden Chambers',56,'M'],['Alfred Crosby',51,'M'],
+      ['Alice Shaw',18,'F'],['Alonso Frost',34,'M'],['Ashlynn Rangel',27,'F'],
+      ['Ayana Armstrong',29,'F'],['Brayden Kelly',41,'M'],['Brendan Davenport',52,'M'],
+      ['Brenden Fox',43,'M'],['Brennan Mcgee',43,'M'],['Bria Lozano',35,'F'],
+      ['Carissa Whitehead',42,'F'],['Carlos Moon',64,'M'],['Clare Holloway',18,'F'],
+      ['Cristian Ross',31,'M'],['Dale Jackson',21,'M'],['Damon Sullivan',33,'M'],
+      ['Dana Steele',38,'F'],['Darren Alexander',37,'M'],['Dawson Blevins',48,'M'],
+      ['Deacon Woodward',40,'M'],['Delilah Walters',37,'F'],['Diya Marquez',24,'F'],
+      ['Drake Clay',60,'M'],['Emma Everett',19,'F'],['Erik Tucker',51,'M'],
+      ['Fletcher Salazar',38,'M'],['Hallie Nicholson',22,'F'],['Haylie Morris',39,'F'],
+      ['Hillary Rocha',40,'F'],['Hudson Raymond',25,'M'],['Jack Ferguson',51,'M'],
+      ['Janiah Osborn',23,'F'],['Jenny Sutton',35,'F'],['Jordyn Dalton',21,'M'],
+      ['Keith Cooke',46,'M'],['Kellen Blake',26,'F'],['Kylie Hogan',37,'F'],
+      ['Larissa Clay',19,'F'],['Lea Chen',28,'F'],['Lilia Holder',21,'F'],
+      ['Lilian Tyler',21,'F'],['Londyn Morales',41,'F'],['Lucas Holmes',29,'M'],
+      ['Marie Downs',18,'F'],['Mason Santiago',73,'M'],['Micah Patel',59,'M'],
+      ['Miriam Schwartz',29,'F'],['Nash Huynh',83,'M'],['Noe Willis',33,'F'],
+      ['Reese Beasley',25,'F'],['Richard Vincent',21,'M'],['Ronnie Park',29,'M'],
+      ['Rosemary Holt',36,'F'],['Shawn Green',23,'M'],['Shea Holden',45,'F'],
+      ['Skylar Pennington',27,'F'],['Tommy Mata',36,'M'],['Tommy Ryan',43,'M'],
+      ['Walker Johnston',18,'M']
+    ];
+    let tenantFilter = 'all';
+    function tenantRender() {
+      const l = lang.current;
+      const filtered = tenantFilter === 'all' ? tenantData : tenantData.filter(t => t[2] === tenantFilter);
+      const fl = document.getElementById('tenantFilter');
+      fl.innerHTML = ['all','F','M'].map(v =>
+        `<button class="${v===tenantFilter?'active':''}" onclick="tenantFilter='${v}';tenantRender()">${v==='all'?(l==='tr'?'Tümü':'All'):v}</button>`
+      ).join('');
+      const list = document.getElementById('tenantList');
+      list.innerHTML = filtered.map(t =>
+        `<div class="tenant-row"><span class="tn">${t[0]}</span><span class="ta">#${t[1]}</span><span class="ts ${t[2].toLowerCase()}">${t[2]}</span></div>`
+      ).join('');
+    }
+    function tipsRender() {
+      const l = lang.current;
+      const tips = [
+        l === 'tr' ? '3 Key bulduğunda düşmanlar gelmeye başlar.' : 'Enemies start appearing after you collect 3 keys.',
+        l === 'tr' ? 'WiFi değiştirmeyi unutma.' : 'Don\'t forget to switch your WiFi.',
+        l === 'tr' ? '<a href="guide.html">Detaylı taktikler ve öğrenmek için buraya tıkla.</a>' : '<a href="guide.html">Click here for detailed tactics and guides.</a>',
+        l === 'tr' ? 'Website isimlerine tıklayarak siteyi açabilir ve key konumlarını görebilirsiniz.' : 'Click site names to open pages and find key locations.',
+        l === 'tr' ? 'Görüş/öneri için Discord: <span class="discord">1tcz</span>' : 'Feedback/suggestions on Discord: <span class="discord">1tcz</span>'
+      ];
+      document.getElementById('tipsFloatContent').innerHTML = '<ul>' + tips.map(t => '<li>' + t + '</li>').join('') + '</ul>';
+    }
+
+    function wikiSave() {
+      for (let i = 1; i <= 3; i++) {
+        localStorage.setItem('wttg2-wiki' + i, document.getElementById('wiki' + i).value);
+      }
+    }
+    function wikiLoad() {
+      for (let i = 1; i <= 3; i++) {
+        const v = localStorage.getItem('wttg2-wiki' + i);
+        if (v) document.getElementById('wiki' + i).value = v;
+      }
+    }
+
+    function renderAll() {
+      const l = lang.current;
+      tipsRender();
+      tenantRender();
+      kcUpdate();
+      const wf = document.getElementById('wifiList');
+      if (wf) wifiRender();
+      const wb = document.getElementById('webList');
+      if (wb) webRender();
+      document.getElementById('top-sub').textContent = t('topSub');
+      document.getElementById('nav-home').textContent = t('navHome');
+      document.getElementById('nav-guide').textContent = t('navGuide');
+      const np = document.getElementById('notepad');
+      if (np) np.placeholder = np.getAttribute('data-' + l);
+      document.getElementById('lang-en').classList.toggle('active', l === 'en');
+      document.getElementById('lang-tr').classList.toggle('active', l === 'tr');
+    }
+
+    document.getElementById('lang-en').addEventListener('click', () => lang.set('en'));
+    document.getElementById('lang-tr').addEventListener('click', () => lang.set('tr'));
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('Reset all data? Tüm veriler sıfırlansın mı?')) {
+        Object.keys(localStorage).filter(k => k.startsWith('wttg2-')).forEach(k => localStorage.removeItem(k));
+        location.reload();
+      }
+    });
+
+    renderAll();
+    kcLoad();
+    wikiLoad();
+    wifiRender();
+    webRender();
+    // Ensure all togglable groups start collapsed
+    document.querySelectorAll('.wl-item.show, .wl-detail.show').forEach(el => el.classList.remove('show'));
+  </script>
+</body>
+</html>

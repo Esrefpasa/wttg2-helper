@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WTTG2 - Guide</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0b0b0f;
+      color: #d1d5db;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: #13131a;
+      border-bottom: 1px solid #1f1f2a;
+      padding: 12px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .topbar-left h1 {
+      color: #f87171;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .topbar-left .sub {
+      color: #6b7280;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-right a {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .topbar-right a:hover { color: #f87171; }
+    .topbar-right .sep { color: #374151; font-size: 13px; }
+
+    .lang-btn {
+      background: none;
+      border: 1px solid #374151;
+      color: #9ca3af;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .lang-btn:hover { border-color: #f87171; color: #f87171; }
+    .lang-btn.active { background: #f87171; border-color: #f87171; color: #0b0b0f; }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      background: #0f0f15;
+      border-bottom: 1px solid #1f1f2a;
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0 32px;
+      gap: 2px;
+      position: sticky;
+      top: 52px;
+      z-index: 99;
+    }
+    .navbar button {
+      background: none;
+      border: none;
+      color: #6b7280;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .navbar button:hover { color: #d1d5db; }
+    .navbar button.active {
+      color: #f87171;
+      border-bottom-color: #f87171;
+    }
+
+    /* ─── LAYOUT ─── */
+    .wrapper {
+      display: flex;
+      max-width: 100%;
+      margin: 0;
+      padding: 32px 32px 32px 0;
+      gap: 20px;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 120px;
+      align-self: start;
+    }
+    .sidebar h3 {
+      color: #6b7280;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      padding-left: 10px;
+    }
+    .sidebar a {
+      display: block;
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 0 6px 10px;
+      border-left: 2px solid transparent;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .sidebar a:hover { color: #f87171; border-left-color: #f87171; }
+    .sidebar a.active {
+      color: #f87171;
+      border-left-color: #f87171;
+      background: linear-gradient(90deg, #1f1f2a 0%, transparent 100%);
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .main { flex: 1; min-width: 0; }
+    .main-section {
+      background: #13131a;
+      border: 1px solid #1f1f2a;
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .main-section h2 {
+      color: #fca5a5;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #1f1f2a;
+      padding-bottom: 12px;
+    }
+    .main-section h3 {
+      color: #fbbf24;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 20px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .main-section p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #d1d5db;
+      margin-bottom: 12px;
+    }
+    .main-section ul, .main-section ol { padding-left: 20px; margin-bottom: 12px; }
+    .main-section li {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #d1d5db;
+      margin-bottom: 4px;
+    }
+    .highlight { color: #fbbf24; font-weight: 600; }
+
+    .cmd {
+      display: inline-block;
+      background: #1a1a24;
+      color: #a5b4fc;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      padding: 1px 8px;
+      border-radius: 3px;
+      border: 1px solid #252533;
+    }
+    .step-list { counter-reset: step; list-style: none; padding: 0; }
+    .step-list li {
+      counter-increment: step;
+      padding: 10px 14px 10px 44px;
+      position: relative;
+      background: #1a1a24;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border: 1px solid #252533;
+    }
+    .step-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      background: #f87171;
+      color: #0b0b0f;
+      font-weight: 700;
+      font-size: 12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .info-box {
+      background: #1a1a24;
+      border-left: 3px solid #fbbf24;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .info-box strong { color: #fbbf24; }
+
+    .img-right {
+      float: right;
+      max-width: 220px;
+      margin: 0 0 12px 16px;
+      border-radius: 6px;
+      border: 1px solid #1f1f2a;
+    }
+    .web-item {
+      background: #1a1a24;
+      border: 1px solid #252533;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .empty-state {
+      color: #6b7280;
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 14px;
+    }
+    .empty-state strong { color: #9ca3af; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #4b5563;
+      border-top: 1px solid #1f1f2a;
+      padding: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .sidebar { display: none; }
+      .wrapper { padding: 16px; }
+      .topbar { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+      .topbar .sub { display: none; }
+      .navbar { padding: 0 12px; overflow-x: auto; }
+      .navbar button { font-size: 11px; padding: 10px 14px; white-space: nowrap; }
+      .main-section { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>WTTG2 Guide</h1>
+      <p class="sub" id="top-sub">Welcome to the Game 2</p>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html" id="nav-home">Home</a>
+      <span class="sep">|</span>
+      <a href="sheet.html" id="nav-sheet">Cheat Sheet</a>
+      <span class="sep">|</span>
+      <button class="lang-btn" id="lang-en">EN</button>
+      <button class="lang-btn" id="lang-tr">TR</button>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="wrapper">
+    <nav class="sidebar" id="sidebar"></nav>
+    <div class="main" id="content"></div>
+  </div>
+
+  <footer>WTTG2 Guide</footer>
+
+  <script>
+    const lang = {
+      current: localStorage.getItem('wttg2-lang') || 'en',
+      set(l) {
+        this.current = l;
+        localStorage.setItem('wttg2-lang', l);
+        renderAll();
+      }
+    };
+
+    const i18n = {
+      topSub: { en: 'Welcome to the Game 2', tr: 'Welcome to the Game 2' },
+      navHome: { en: 'Home', tr: 'Ana Sayfa' },
+      navSheet: { en: 'Cheat Sheet', tr: 'Cheat Sheet' },
+      sidebarTitle: { en: 'Topics', tr: 'Konular' },
+      selectCategory: { en: 'Select a category above', tr: 'Yukarıdan bir kategori seç' },
+      selectTopic: { en: 'Select a topic from the sidebar', tr: 'Soldan bir konu seç' },
+      quirks: { en: 'Quirks', tr: 'Tuhaf Durumlar' },
+      steps: { en: 'Steps', tr: 'Adımlar' },
+      failPenalties: { en: 'Fail Penalties', tr: 'Başarısızlık Cezaları' },
+      warning: { en: 'Warning', tr: 'Uyarı' },
+      note: { en: 'Note', tr: 'Not' },
+    };
+    function t(key) { return i18n[key]?.[lang.current] || i18n[key]?.en || key; }
+
+    // ─── DATA ───
+    const categories = [
+      {
+        id: 'computer',
+        title: { en: 'Computer', tr: 'Bilgisayar' },
+        items: [
+          {
+            id: 'ann', title: { en: 'A.N.N. Browser', tr: 'A.N.N. Tarayıcı' },
+            body: {
+              en: `<p>A.N.N. (Anonymous Node Network) is your Deep Web browser used to find keys and navigate the web.</p>
+              <ul>
+                <li>Arrow buttons: navigate forward / back</li>
+                <li>Home button: jump to Deep Wiki #1</li>
+                <li>Refresh button: reload current page</li>
+                <li>Rightmost button: view page source code</li>
+                <li>Two more Deep Wikis can be found via searching</li>
+              </ul>`,
+              tr: `<p>A.N.N. (Anonymous Node Network), anahtar bulmak ve web'de gezinmek için kullandığın Deep Web tarayıcındır.</p>
+              <ul>
+                <li>Ok tuşları: ileri / geri git</li>
+                <li>Ana sayfa: Deep Wiki #1'e atla</li>
+                <li>Yenile: sayfayı yeniden yükle</li>
+                <li>En sağdaki buton: sayfa kaynak kodunu göster</li>
+                <li>Arama yaparak iki Deep Wiki daha bulunabilir</li>
+              </ul>`
+            }
+          },
+          {
+            id: 'zeroday', title: { en: 'ZeroDay Market', tr: 'ZeroDay Market' },
+            body: {
+              en: `<p>ZeroDay Market sells software to aid in defense and searching.</p>
+              <ul>
+                <li><span class="highlight">Skybreak</span> &mdash; Crack WEP networks. Upgradeable with WPA/WPA2 libs.</li>
+                <li><span class="highlight">Skybreak WPA/WPA2 lib</span> &mdash; Upgrades for higher security networks.</li>
+                <li><span class="highlight">Backdoor Hack</span> &mdash; Earn DosCoin by succeeding hack events.</li>
+                <li><span class="highlight">Motion Alert</span> &mdash; Auditory alert when motion sensors trigger.</li>
+                <li><span class="highlight">VPN Level</span> &mdash; Suppress hacks (20% per level).</li>
+                <li><span class="highlight">Key Cue</span> &mdash; Detects keys on currently loaded page.</li>
+                <li><span class="highlight">VWipes</span> &mdash; Scan and remove viruses.</li>
+              </ul>`,
+              tr: `<p>ZeroDay Market, savunma ve arama için yazılımlar satar.</p>
+              <ul>
+                <li><span class="highlight">Skybreak</span> &mdash; WEP ağlarını kırar. WPA/WPA2 kütüphaneleriyle yükseltilebilir.</li>
+                <li><span class="highlight">Skybreak WPA/WPA2 lib</span> &mdash; Yüksek güvenlikli ağlar için yükseltme.</li>
+                <li><span class="highlight">Backdoor Hack</span> &mdash; Hack olaylarını başararak DosCoin kazan.</li>
+                <li><span class="highlight">Motion Alert</span> &mdash; Hareket sensörü tetiklenince sesli uyarı.</li>
+                <li><span class="highlight">VPN Level</span> &mdash; Hack'leri bastır (seviye başına %20).</li>
+                <li><span class="highlight">Key Cue</span> &mdash; Sayfadaki anahtarları algılar.</li>
+                <li><span class="highlight">VWipes</span> &mdash; Virüs tarar ve temizler.</li>
+              </ul>`
+            }
+          },
+          {
+            id: 'shadowmarket', title: { en: 'Shadow Market', tr: 'Shadow Market' },
+            body: {
+              en: `<p>Shadow Market sells hardware. Deliveries arrive in the alley.</p>
+              <ul>
+                <li><span class="highlight">WiFi Dongle Lv2/3</span> &mdash; Faster browsing and more networks.</li>
+                <li><span class="highlight">Motion Sensors</span> &mdash; Detect movement in the hallway.</li>
+                <li><span class="highlight">Remote VPNs</span> &mdash; Generate DosCoin passively.</li>
+                <li><span class="highlight">Police Scanner</span> &mdash; Listen to police communications.</li>
+                <li><span class="highlight">LOLPY Disc</span> &mdash; Hack lobby computer for tenant database.</li>
+                <li><span class="highlight">Blue Whisper</span> &mdash; Hear PC sounds remotely.</li>
+              </ul>`,
+              tr: `<p>Shadow Market donanım satar. Teslimatlar ara sokaktan alınır.</p>
+              <ul>
+                <li><span class="highlight">WiFi Dongle Lv2/3</span> &mdash; Daha hızlı gezinme ve daha fazla ağ.</li>
+                <li><span class="highlight">Motion Sensors</span> &mdash; Koridorda hareket algılar.</li>
+                <li><span class="highlight">Remote VPNs</span> &mdash; Pasif DosCoin üretir.</li>
+                <li><span class="highlight">Police Scanner</span> &mdash; Polis haberleşmelerini dinler.</li>
+                <li><span class="highlight">LOLPY Disc</span> &mdash; Lobideki bilgisayarı hackler.</li>
+                <li><span class="highlight">Blue Whisper</span> &mdash; PC seslerini uzaktan duyar.</li>
+              </ul>`
+            }
+          },
+          {
+            id: 'statusbar', title: { en: 'Status Bar', tr: 'Durum Çubuğu' },
+            body: {
+              en: `<p>The status bar menus (left to right):</p>
+              <ul>
+                <li><span class="highlight">DosCoin</span> &mdash; Balance &amp; VPN performance info</li>
+                <li><span class="highlight">Backdoor Hack</span> &mdash; Number installed</li>
+                <li><span class="highlight">Clock</span> &mdash; In-game time (2x real time)</li>
+                <li><span class="highlight">VPN Icon</span> &mdash; Manage VPNs</li>
+                <li><span class="highlight">Motion Alert</span> &mdash; View/monitor motion sensors</li>
+                <li><span class="highlight">WiFi Icon</span> &mdash; View/log into networks</li>
+                <li><span class="highlight">Sound Icon</span> &mdash; Mute PC volume</li>
+                <li><span class="highlight">Power Icon</span> &mdash; Shut down PC</li>
+              </ul>`,
+              tr: `<p>Durum çubuğu menüleri (soldan sağa):</p>
+              <ul>
+                <li><span class="highlight">DosCoin</span> &mdash; Bakiye ve VPN performansı</li>
+                <li><span class="highlight">Backdoor Hack</span> &mdash; Kurulu sayısı</li>
+                <li><span class="highlight">Saat</span> &mdash; Oyun içi zaman (gerçeğin 2 katı)</li>
+                <li><span class="highlight">VPN İkonu</span> &mdash; VPN'leri yönet</li>
+                <li><span class="highlight">Motion Alert</span> &mdash; Sensörleri izle</li>
+                <li><span class="highlight">WiFi İkonu</span> &mdash; Ağları gör ve bağlan</li>
+                <li><span class="highlight">Ses İkonu</span> &mdash; PC sesini kapat</li>
+                <li><span class="highlight">Güç İkonu</span> &mdash; PC'yi kapat</li>
+              </ul>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'building',
+        title: { en: 'Building', tr: 'Bina' },
+        items: [
+          {
+            id: 'apartment', title: { en: 'Apartment', tr: 'Daire' },
+            body: {
+              en: `<p>While at your computer, right-click to look around your desk. You can reboot your PC from the box on the right.</p>
+              <p>Right-click again to get up and explore:</p>
+              <ul>
+                <li><span class="highlight">Flashlight</span> &mdash; On the bedside table. Limited battery, cannot recharge.</li>
+                <li><span class="highlight">Lights</span> &mdash; Each has its own switch.</li>
+                <li><span class="highlight">Doors</span> &mdash; Bathroom, balcony, and hallway access.</li>
+                <li><span class="highlight">WiFi Dongle</span> &mdash; Move between 4 spots (window, desk, bedside, balcony table) to change available networks.</li>
+                <li><span class="highlight">Hiding Spots</span> &mdash; Closet (near balcony) and shower (bathroom). Turn off mic in settings or stay quiet. <span class="highlight">Always turn off the bathroom light before hiding in the shower!</span></li>
+              </ul>`,
+              tr: `<p>Bilgisayardayken sağ tıkla masana bak. Sağdaki kutudan PC'yi yeniden başlatabilirsin.</p>
+              <p>Tekrar sağ tıkla kalk ve keşfet:</p>
+              <ul>
+                <li><span class="highlight">El Feneri</span> &mdash; Komidinde. Sınırlı pil, şarj edilemez.</li>
+                <li><span class="highlight">Işıklar</span> &mdash; Her birinin ayrı anahtarı var.</li>
+                <li><span class="highlight">Kapılar</span> &mdash; Banyo, balkon ve koridor.</li>
+                <li><span class="highlight">WiFi Dongle</span> &mdash; 4 noktaya taşınabilir (pencere, masa, komidin, balkon). Ağ listesini değiştirir.</li>
+                <li><span class="highlight">Saklanma Yerleri</span> &mdash; Dolap (balkon yanı) ve duş (banyo). Ayarlardan mikrofonu kapat veya sessiz ol. <span class="highlight">Küvete girmeden önce banyo ışığını kapatmayı unutma!</span></li>
+              </ul>`
+            }
+          },
+          {
+            id: 'hallway', title: { en: 'Hallway &amp; Stairs', tr: 'Koridor ve Merdiven' },
+            body: {
+              en: `<p>Exit your apartment to reach the 8th floor hallway. The stairwell lets you travel between floors.</p>
+              <p>Floors are relevant for certain threats and Remote VPN placement. The lobby is at the bottom of the stairwell.</p>`,
+              tr: `<p>Daireden çıkınca 8. kat koridoruna ulaşırsın. Merdivenler katlar arası geçiş sağlar.</p>
+              <p>Katlar belirli tehditler ve Remote VPN yerleşimi için önemlidir. Lobî merdivenlerin en altındadır.</p>`
+            }
+          },
+          {
+            id: 'lobbyalley', title: { en: 'Lobby &amp; Alley', tr: 'Lobi ve Ara Sokak' },
+            body: {
+              en: `<p>The <span class="highlight">lobby</span> has a computer you can use (and hack with LOLPY Disc).</p>
+              <p>The <span class="highlight">alley</span> is where Shadow Market deliveries arrive by drone. There is a small closet on the right used to hide from the Breather.</p>`,
+              tr: `<p><span class="highlight">Lobi</span>'de kullanabileceğin bir bilgisayar var (LOLPY Diski ile hacklenebilir).</p>
+              <p><span class="highlight">Ara sokak</span>, Shadow Market teslimatlarının drone ile geldiği yerdir. Sağda Breather'dan saklanmak için bir dolap var.</p>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'searching',
+        title: { en: 'Searching', tr: 'Arama' },
+        items: [
+          {
+            id: 'keyswikis', title: { en: 'Keys &amp; Wikis', tr: 'Anahtarlar ve Wiki' },
+            body: {
+              en: `<p>Keys are always a number followed by a dash and 12 alphanumeric characters: <span class="highlight">1-a9b98dbc5745</span></p>
+              <p>Keys can be found in three ways:</p>
+              <ul>
+                <li><span class="highlight">Plain sight</span> &mdash; Visible on the page.</li>
+                <li><span class="highlight">Source code</span> &mdash; Hidden in HTML comments: <span class="cmd">&lt;!-- 7-f26aaaac89a4 --&gt;</span></li>
+                <li><span class="highlight">Clickpoints</span> &mdash; Hidden behind clickable words/images. A sound plays when found.</li>
+              </ul>
+              <h3>Wiki Links</h3>
+              <p>Deep Wiki #2 link is found in a page's source code on Wiki #1. Deep Wiki #3 is found on the <span class="highlight">Rule of Three</span> site (a memory puzzle).</p>
+              <h3>Quirks</h3>
+              <ul>
+                <li>Keys and wiki links can exist on the same page</li>
+                <li>Wiki #2 link is always on an always-available site</li>
+                <li>Forgive Me never has a key, but can have wiki #2 link</li>
+                <li>Rule of Three never contains a key</li>
+                <li>Keys never appear inside PGP key blocks</li>
+              </ul>`,
+              tr: `<p>Anahtarlar her zaman bir sayı, tire ve 12 karakterdir: <span class="highlight">1-a9b98dbc5745</span></p>
+              <p>Anahtarlar üç şekilde bulunur:</p>
+              <ul>
+                <li><span class="highlight">Göz önünde</span> &mdash; Sayfada görünür halde.</li>
+                <li><span class="highlight">Kaynak kodu</span> &mdash; HTML yorumlarında gizli: <span class="cmd">&lt;!-- 7-f26aaaac89a4 --&gt;</span></li>
+                <li><span class="highlight">Tık noktaları</span> &mdash; Kelime/resim arkasında. Ses çalar.</li>
+              </ul>
+              <h3>Wiki Linkleri</h3>
+              <p>Deep Wiki #2 linki Wiki #1'deki bir sayfanın kaynak kodundadır. Deep Wiki #3, Rule of Three sitesinde (hafıza bulmacası) bulunur.</p>
+              <h3>Tuhaf Durumlar</h3>
+              <ul>
+                <li>Anahtar ve wiki linki aynı sayfada olabilir</li>
+                <li>Wiki #2 linki her zaman açık olan bir sitededir</li>
+                <li>Forgive Me'de anahtar olmaz ama wiki #2 linki olabilir</li>
+                <li>Rule of Three asla anahtar içermez</li>
+                <li>Anahtarlar PGP blokları içinde olmaz</li>
+              </ul>`
+            }
+          },
+          {
+            id: 'clickpoints', title: { en: 'Clickpoints', tr: 'Tık Noktaları' },
+            body: {
+              en: `<p>Clickpoints are hidden clickable areas on websites. Clicking them reveals a key on the page or as a file on your desktop.</p>
+              <p>Two strategies:</p>
+              <ul>
+                <li><span class="highlight">Bruteforce</span> &mdash; Click everywhere until you find it.</li>
+                <li><span class="highlight">Guide</span> &mdash; Use predetermined click point locations.</li>
+              </ul>
+              <p>The <span class="highlight">Window Key Cue</span> exploit: The window opens when you gain 3 difficulty points. If it opens right after visiting a site, that site has a key.</p>`,
+              tr: `<p>Tık noktaları, web sitelerindeki gizli tıklanabilir alanlardır. Tıklayınca anahtar sayfada veya masaüstünde belirir.</p>
+              <p>İki strateji:</p>
+              <ul>
+                <li><span class="highlight">Kaba kuvvet</span> &mdash; Bulana kadar her yere tıkla.</li>
+                <li><span class="highlight">Rehber</span> &mdash; Önceden bilinen noktaları kullan.</li>
+              </ul>
+              <p><span class="highlight">Pencere İpucu</span> exploit'i: Pencere 3 zorluk puanında açılır. Bir siteye girdikten hemen sonra açılırsa, orada anahtar var demektir.</p>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'enemies',
+        title: { en: 'Enemies', tr: 'Düşmanlar' },
+        items: [
+          {
+            id: 'police', title: { en: 'Police', tr: 'Polis' },
+            body: {
+              en: `<img src="https://static.wikia.nocookie.net/welcometothegame/images/2/25/Police1.gif/revision/latest?cb=20180411115214" alt="Police" class="img-right">
+              <p>The police are the easiest threat in the game to avoid. To avoid them you must switch wifi networks before you exceed their respective tracking timers. Though if you forget to switch, the game only has a certain chance to summon the swat team to break down your door depending on the network you stayed on. (If they are summoned, they will wait until you approach the front door or the stairwell door of floor eight before causing a game over.) Despite death not being guaranteed, you should avoid relying on that chance.</p>
+              <p>Networks that you disconnect from have a <span class="highlight">five minute</span> timer before the police tracking timer on that network is reset. Connecting before this cooldown is complete will cause the police to resume their search from where they left off before you disconnected.</p>
+              <p>The task of avoiding the cops can be made easier by purchasing <span class="highlight">Skybreak</span> from the ZeroDay Market and cracking higher security networks. Not only will they give you more time to breathe, they often load websites faster.</p>
+              <p>The <span class="highlight">Police Scanner</span> is an optional device that can be purchased to be alerted when the police are close to tracing you. When turned on, the police scanner will occasionally intercept and output random police communications. Certain phrases indicate that they are close to tracing you. Aside from this device, the police do not have any sound cues.</p>
+              <p><i>In 1337 mode, tracking timers are shortened and police shave time off on reconnect during cooldown.</i></p>
+              <h3>${t('quirks')}</h3>
+              <ul>
+                <li>If you exceed the tracking timer of a network while you are currently on the computer, the game has a <span class="highlight">30%</span> chance to trigger a blackout in addition to the police at the door</li>
+                <li>If the game attempts to spawn the police when another enemy is active, the tracking timer for the network that was exceeded is reset to <span class="highlight">half</span> of the full tracking time</li>
+              </ul>
+              <div class="info-box"><strong>${t('note')}:</strong> Remember to switch wifi often, but not too often.</div>`,
+              tr: `<img src="https://static.wikia.nocookie.net/welcometothegame/images/2/25/Police1.gif/revision/latest?cb=20180411115214" alt="Police" class="img-right">
+              <p>Polis, oyunda kaçınması en kolay tehdittir. Onlardan kaçınmak için, takip sürelerini aşmadan önce wifi ağlarını değiştirmelisin. Değiştirmeyi unutursan, oyunun kaldığın ağa bağlı olarak SWAT ekibini çağırma ihtimali vardır. (Çağrılırlarsa, ön kapıya veya 8. kattaki merdiven kapısına yaklaşana kadar beklerler ve oyunu bitirirler.) Ölüm garanti olmasa da bu şansa güvenmemelisin.</p>
+              <p>Bağlantıyı kestiğin ağlarda, polis takip süresinin sıfırlanması için <span class="highlight">beş dakika</span> beklemelisin. Bu süre dolmadan tekrar bağlanırsan polis kaldığı yerden aramaya devam eder.</p>
+              <p>Polisten kaçınmayı, ZeroDay Market'ten <span class="highlight">Skybreak</span> satın alarak ve yüksek güvenlikli ağları kırarak kolaylaştırabilirsin. Bu ağlar sana daha fazla zaman kazandırmakla kalmaz, aynı zamanda web sitelerini daha hızlı yükler.</p>
+              <p><span class="highlight">Polis Tarayıcısı</span>, polisin sana yaklaştığında uyarı almak için satın alınabilen isteğe bağlı bir cihazdır. Açıldığında rastgele polis haberleşmelerini yakalar ve belirli ifadeler polisin yaklaştığını gösterir. Bu cihaz dışında polisin herhangi bir ses ipucu yoktur.</p>
+              <p><i>1337 modunda takip süreleri kısalır ve polis bekleme süresinde tekrar bağlanınca süre keser.</i></p>
+              <h3>${t('quirks')}</h3>
+              <ul>
+                <li>Bir ağın takip süresini bilgisayardayken aşarsan, oyunun kapıdaki polise ek olarak <span class="highlight">%30</span> ihtimalle bir elektrik kesintisi tetikleme şansı vardır</li>
+                <li>Oyun başka bir düşman aktifken polisi çağırmaya çalışırsa, aşılan ağın takip süresi tam sürenin <span class="highlight">yarısına</span> sıfırlanır</li>
+              </ul>
+              <div class="info-box"><strong>${t('note')}:</strong> Sık sık wifi değiştir, ama çok sık da değil.</div>`
+            }
+          },
+          {
+            id: 'lucas', title: { en: 'Lucas (Hitman)', tr: 'Lucas (Kiralık Katil)' },
+            body: {
+              en: `<p>Lucas (also known as the Hitman) searches your apartment. He becomes active after finding 3 keys or 3 difficulty points. In 1337 mode he is active immediately.</p>
+              <p>Check if he's active by looking at the window to the left of your desk &mdash; if it's open, he's coming.</p>
+              <h3>Defense</h3>
+              <ol>
+                <li><span class="highlight">Lock your door</span> &mdash; Always. He pickpockets it.</li>
+                <li><span class="highlight">Listen for lockpicking</span> &mdash; That's your cue he's at the door.</li>
+                <li><span class="highlight">Motion Sensors</span> &mdash; Place on both ends of the hallway with Motion Alert.</li>
+              </ol>
+              <p>When he's coming: <span class="highlight">turn off your PC</span> and hide in the shower or closet. Stay quiet. He can erase notes and steal DosCoin if the PC is on. Lights off = he leaves faster. Wait until you hear him leave.</p>
+              <div class="info-box"><strong>${t('warning')}:</strong> If the <span class="highlight">bathroom light is on</span> while you hide in the shower, he will instantly find and kill you. Always turn off the bathroom light before hiding in the bathtub!</div>
+              <h3>Sound Cue</h3>
+              <p>Listen for the lockpicking sound. This is your cue that he's at your door:</p>
+              <audio preload="none" controls style="width:100%;max-width:300px;"><source src="Assets/hitman_doorknob.mp3" type="audio/mpeg"></audio>
+              <h3>${t('quirks')}</h3>
+              <ul>
+                <li>Police Scanner left on during his visit makes him search longer</li>
+                <li>He can kill you if you use the peephole while he's at the door</li>
+                <li>He can kill you on return if he spawns when you're outside</li>
+              </ul>`,
+              tr: `<p>Lucas (Kiralık Katil), daireni arar. 3 anahtar veya 3 zorluk puanından sonra aktif olur. 1337 modunda hemen aktif.</p>
+              <p>Aktif olup olmadığını masanın solundaki pencereden kontrol et &mdash; açıksa geliyor demektir.</p>
+              <h3>Savunma</h3>
+              <ol>
+                <li><span class="highlight">Kapını kilitle</span> &mdash; Her zaman. Kilitleri toplar.</li>
+                <li><span class="highlight">Kilit sesini dinle</span> &mdash; Kapıda olduğunun işareti.</li>
+                <li><span class="highlight">Hareket Sensörleri</span> &mdash; Koridorun iki ucuna yerleştir.</li>
+              </ol>
+              <p>Geliyorsa: <span class="highlight">PC'yi kapat</span> ve duşa veya dolaba saklan. Sessiz ol. PC açıkken notlarını silebilir ve DosCoin çalabilir. Işıklar kapalıyken daha hızlı gider. Gittiğini duyana kadar bekle.</p>
+              <div class="info-box"><strong>${t('warning')}:</strong> Küvete saklanırken <span class="highlight">banyo ışığı açık</span> olursa, seni anında bulup öldürür. Küvete girmeden önce banyo ışığını kapatmayı unutma!</div>
+              <h3>Ses İpucu</h3>
+              <p>Kilit açma sesini dinle. Kapında olduğunun işareti:</p>
+              <audio preload="none" controls style="width:100%;max-width:300px;"><source src="Assets/hitman_doorknob.mp3" type="audio/mpeg"></audio>
+              <h3>${t('quirks')}</h3>
+              <ul>
+                <li>Polis Tarayıcısı açık kalırsa daha uzun arar</li>
+                <li>Kapıdayken gözetleme deliğinden bakarsan öldürür</li>
+                <li>Dışarıdayken spawnlanırsa dönüşte öldürebilir</li>
+              </ul>`
+            }
+          },
+          {
+            id: 'noir', title: { en: 'Noir', tr: 'Noir' },
+            body: {
+              en: `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <img src="https://static.wikia.nocookie.net/welcometothegame/images/d/d0/Hello.png/revision/latest?cb=20180419072034" alt="Noir" style="max-width:180px;border-radius:6px;border:1px solid #1f1f2a;">
+                <img src="https://static.wikia.nocookie.net/welcometothegame/images/a/a7/Screenshot_2019-04-12_at_8.03.56_PM.png/revision/latest?cb=20190412080418" alt="Noir kill" style="max-width:180px;border-radius:6px;border:1px solid #1f1f2a;">
+                <img src="https://static.wikia.nocookie.net/welcometothegame/images/b/b3/Noir1.gif/revision/latest?cb=20180411162049" alt="Noir gif" style="max-width:180px;border-radius:6px;border:1px solid #1f1f2a;">
+              </div>
+              <p>The Noir appear randomly in the apartment, window, hallway, behind doors, and rarely in the alley.</p>
+              <p>To make them disappear: <span class="highlight">turn around</span> and count to ten. Repeat if needed.</p>
+              <h3>Insta-kill</h3>
+              <p>Noir can instantly kill you if:</p>
+              <ul>
+                <li>At least <span class="highlight">2 lights</span> are off</li>
+                <li>You have at least <span class="highlight">4 difficulty points</span></li>
+                <li>No other enemy is active</li>
+              </ul>
+              <p>Noir checks every <span class="highlight">120 seconds</span>. If criteria are met, you die the next time you stand from your desk.</p>
+              <div class="info-box"><strong>${t('note')}:</strong> Don't run through doors. Noir are more active in darkness.</div>`,
+              tr: `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <img src="https://static.wikia.nocookie.net/welcometothegame/images/d/d0/Hello.png/revision/latest?cb=20180419072034" alt="Noir" style="max-width:180px;border-radius:6px;border:1px solid #1f1f2a;">
+                <img src="https://static.wikia.nocookie.net/welcometothegame/images/a/a7/Screenshot_2019-04-12_at_8.03.56_PM.png/revision/latest?cb=20190412080418" alt="Noir kill" style="max-width:180px;border-radius:6px;border:1px solid #1f1f2a;">
+                <img src="https://static.wikia.nocookie.net/welcometothegame/images/b/b3/Noir1.gif/revision/latest?cb=20180411162049" alt="Noir gif" style="max-width:180px;border-radius:6px;border:1px solid #1f1f2a;">
+              </div>
+              <p>Noir'ler dairede, pencerede, koridorda, kapı arkasında ve nadiren ara sokakta belirir.</p>
+              <p>Kaybolmaları için: <span class="highlight">arkani dön</span> ve ona kadar say. Gerekirse tekrarla.</p>
+              <h3>Anlık Ölüm</h3>
+              <p>Noir şu durumlarda anında öldürebilir:</p>
+              <ul>
+                <li>En az <span class="highlight">2 ışık</span> kapalıysa</li>
+                <li>En az <span class="highlight">4 zorluk puanın</span> varsa</li>
+                <li>Başka düşman aktif değilse</li>
+              </ul>
+              <p>Noir her <span class="highlight">120 saniyede</span> kontrol eder. Kriterler karşılanırsa, masadan kalktığında ölürsün.</p>
+              <div class="info-box"><strong>${t('note')}:</strong> Kapılardan koşarak geçme. Noir karanlıkta daha aktiftir.</div>`
+            }
+          },
+          {
+            id: 'breather', title: { en: 'Breather', tr: 'Breather' },
+            body: {
+              en: `<p>The Breather is an alley-only threat. Hard to defend against.</p>
+              <p>Chance to spawn increases with keys found. In 1337 mode, fixed <span class="highlight">65%</span> chance.</p>
+              <h3>Survival</h3>
+              <ol>
+                <li>Listen for sound cues upon entering the alley (laugh, phone ring, footsteps)</li>
+                <li>Hide in the closet on the right side of the alley</li>
+                <li>Hold the doorknob when he tries to push in</li>
+                <li>Repeat until he gives up and leaves</li>
+              </ol>
+              <div class="info-box"><strong>${t('note')}:</strong> First alley visit is always safe. Avoid the alley late in the game.</div>
+              <div style="text-align:center;margin-top:16px;"><img src="Assets/breather.png" alt="Breather hiding spot" style="max-width:700px;width:100%;border-radius:8px;border:1px solid #1f1f2a;"></div>`,
+              tr: `<p>Breather, ara sokakta görülen bir tehdittir. Savunması zordur.</p>
+              <p>Bulunan anahtarlarla spawn şansı artar. 1337 modunda sabit <span class="highlight">%65</span>.</p>
+              <h3>Hayatta Kalma</h3>
+              <ol>
+                <li>Sokağa girerken sesleri dinle (kahkaha, telefon, ayak sesi)</li>
+                <li>Soldaki dolaba saklan</li>
+                <li>Kapıyı itmeye çalışırken kolu tut</li>
+                <li>Vazgeçip gidene kadar tekrarla</li>
+              </ol>
+              <div class="info-box"><strong>${t('note')}:</strong> İlk sokak ziyareti her zaman güvenlidir. Oyun sonunda sokaktan kaçının.</div>
+              <div style="text-align:center;margin-top:16px;"><img src="Assets/breather.png" alt="Breather saklanma yeri" style="max-width:700px;width:100%;border-radius:8px;border:1px solid #1f1f2a;"></div>`
+            }
+          },
+          {
+            id: 'dollmaker', title: { en: 'Doll Maker', tr: 'Doll Maker' },
+            body: {
+              en: `<p>The Doll Maker is an <span class="highlight">optional</span> threat activated by visiting his site. He will mark your door and force you to place markers on tenant doors.</p>
+              <h3>Process</h3>
+              <ol>
+                <li>Visit the Doll Maker website</li>
+                <li>He spawns after <span class="highlight">3:20-7:10</span> minutes</li>
+                <li>Place the marker on a suitable door within <span class="highlight">14:00-19:00</span> minutes</li>
+                <li>Use <span class="highlight">LOLPY Disc</span> on lobby computer to check tenant database</li>
+                <li>Choose a room with a <span class="highlight">female</span> tenant</li>
+                <li>Repeat 5 times</li>
+              </ol>
+              <div class="info-box"><strong>${t('warning')}:</strong> If you fail to place a marker in time, he kills you on sight.</div>`,
+              tr: `<p>Doll Maker, sitesini ziyaret ederek aktifleştirilen <span class="highlight">isteğe bağlı</span> bir tehdittir. Kapına işaret koyar ve seni kiracı kapılarına işaret koymaya zorlar.</p>
+              <h3>Süreç</h3>
+              <ol>
+                <li>Doll Maker sitesini ziyaret et</li>
+                <li><span class="highlight">3:20-7:10</span> dakika sonra gelir</li>
+                <li><span class="highlight">14:00-19:00</span> dakika içinde işareti uygun bir kapıya koy</li>
+                <li>Lobi bilgisayarında <span class="highlight">LOLPY Disc</span> kullanarak kiracı veritabanına bak</li>
+                <li><span class="highlight">Kadın</span> kiracı olan bir oda seç</li>
+                <li>5 kez tekrarla</li>
+              </ol>
+              <div class="info-box"><strong>${t('warning')}:</strong> İşareti zamanında koymazsan seni görünce öldürür.</div>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'hacking',
+        title: { en: 'Hacking', tr: 'Hack' },
+        items: [
+          {
+            id: 'zonewall', title: { en: 'ZoneWall', tr: 'ZoneWall' },
+            body: {
+              en: `<p>ZoneWall is always the first hack. Multiple lines with target zones. A moving bar goes across &mdash; left-click when it's over the red section.</p>
+              <p>Succeed enough bars = hack blocked. Fail too many = a secondary hack begins.</p>
+              <p>You may intentionally fail to get a secondary hack for DosCoin (if you own backdoors).</p>
+              <p>The difficulty of hacks gradually increases as the game goes on, but you can affect the difficulty by the amount of levels succeeded during ZoneWall.</p>
+              <p>In 1337 mode, all hacks are maximum difficulty regardless of ZoneWall performance.</p>
+              <h3>${t('failPenalties')}</h3>
+              <ul>
+                <li>Losing your in-game notes</li>
+                <li>Losing a randomly selected amount of DosCoin</li>
+                <li>Getting a <span class="highlight">virus</span> which can cause random shutdowns and loss of DosCoin</li>
+              </ul>`,
+              tr: `<p>ZoneWall her zaman ilk hack'tir. Hedef bölgeleri olan çoklu çizgiler. Hareket eden bir çubuk geçer &mdash; kırmızı bölümdeyken sol tıkla.</p>
+              <p>Yeterli çubuk geçilirse hack engellenir. Çok başarısız olursan ikincil hack başlar.</p>
+              <p>Backdoor'un varsa ZoneWall'u bilerek başarısız yapıp ikincil hack'ten DosCoin kazanabilirsin.</p>
+              <p>Hack'lerin zorluğu oyun ilerledikçe kademeli olarak artar, ancak ZoneWall sırasında geçtiğin seviye sayısıyla zorluğu etkileyebilirsin.</p>
+              <p>1337 modunda tüm hack'ler maksimum zorluktadır.</p>
+              <h3>${t('failPenalties')}</h3>
+              <ul>
+                <li>Oyun içi notlarını kaybetme</li>
+                <li>Rastgele seçilen bir miktar DosCoin kaybetme</li>
+                <li>Rastgele kapanmalara ve DosCoin kaybına neden olan bir <span class="highlight">virüs</span> kapma</li>
+              </ul>`
+            }
+          },
+          {
+            id: 'stackpusher', title: { en: 'StackPUSHER', tr: 'StackPUSHER' },
+            body: {
+              en: `<p>A grid-based puzzle. Drop <span class="highlight">stack nodes</span> into the center <span class="highlight">popper node</span>.</p>
+              <ul>
+                <li>Move the <span class="highlight">pusher node</span> by clicking it then clicking a destination</li>
+                <li>Only stack nodes adjacent to the pusher can be moved</li>
+                <li>Avoid <span class="highlight">skull nodes</span> at higher levels &mdash; clicking them fails immediately</li>
+              </ul>`,
+              tr: `<p>Izgara tabanlı bir bulmaca. <span class="highlight">Yığın düğümlerini</span> merkezdeki <span class="highlight">patlatıcı düğüme</span> bırak.</p>
+              <ul>
+                <li><span class="highlight">İtici düğümü</span> tıkla ve hedef seçerek hareket ettir</li>
+                <li>Sadece iticiye bitişik yığınlar hareket ettirilebilir</li>
+                <li>Yüksek seviyelerde <span class="highlight">kafatası düğümlerinden</span> kaçın &mdash; tıklamak anında başarısız yapar</li>
+              </ul>`
+            }
+          },
+          {
+            id: 'nodeh3x3r', title: { en: 'NodeH3X3R', tr: 'NodeH3X3R' },
+            body: {
+              en: `<p>The hardest hack according to most players. A grid of <span class="highlight">Alpha</span> and <span class="highlight">Beta</span> nodes.</p>
+              <p>Goal: Connect the starting node to all <span class="highlight">corrupted nodes</span> (green outline) via a continuous path, alternating node types each step.</p>
+              <p>Connecting same types doesn't fail until verification &mdash; double-check your path. You cannot pass through the same node twice.</p>`,
+              tr: `<p>Çoğu oyuncuya göre en zor hack. <span class="highlight">Alpha</span> ve <span class="highlight">Beta</span> düğümlerinden oluşan bir ızgara.</p>
+              <p>Amaç: Başlangıç düğümünden tüm <span class="highlight">bozuk düğümlere</span> (yeşil çerçeveli) her adımda düğüm tipini değiştirerek sürekli bir yol oluştur.</p>
+              <p>Aynı tipi bağlamak doğrulamaya kadar başarısız sayılmaz &mdash; yolunu kontrol et. Aynı düğümden iki kez geçemezsin.</p>`
+            }
+          },
+          {
+            id: 'memdefrag', title: { en: 'MemD3FR4G3R', tr: 'MemD3FR4G3R' },
+            body: {
+              en: `<p>The easiest hack. A sequence of letters/numbers is shown &mdash; reproduce it using the buttons.</p>
+              <p>Click the center block to replay the pattern. May require multiple levels. In 1337 mode or late-game, keep paper handy &mdash; sequences can get very long.</p>`,
+              tr: `<p>En kolay hack. Harf/rakam dizisi gösterilir &mdash; butonları kullanarak tekrarla.</p>
+              <p>Deseni tekrar izlemek için ortadaki bloğa tıkla. Birden fazla seviye gerekebilir. 1337 modunda veya oyun sonunda kağıt kalem bulundur &mdash; diziler çok uzayabilir.</p>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'tenants',
+        title: { en: 'Tenants', tr: 'Kiracılar' },
+        items: [
+          {
+            id: 'tenant-overview', title: { en: 'Overview', tr: 'Genel Bakış' },
+            body: {
+              en: `<p>The building has <span class="highlight">60+ tenants</span>. You can access the tenant database by hacking the lobby computer with the <span class="highlight">LOLPY Disc</span>.</p>
+              <p>Tenant info is used for the <span class="highlight">Doll Maker</span> quest &mdash; you need to place markers on doors of <span class="highlight">female</span> tenants (sex: F).</p>
+              <p>A tenant marked with <span class="highlight" style="color:#4ade80;">&#10004; Doll</span> is a valid Doll Maker target.</p>`,
+              tr: `<p>Binada <span class="highlight">60+ kiracı</span> vardır. Lobi bilgisayarını <span class="highlight">LOLPY Disc</span> ile hackleyerek kiracı veritabanına erişebilirsin.</p>
+              <p>Kiracı bilgileri <span class="highlight">Doll Maker</span> görevi için kullanılır &mdash; <span class="highlight">kadın</span> kiracıların kapılarına işaret koymalısın.</p>
+              <p><span class="highlight" style="color:#4ade80;">&#10004; Doll</span> işaretli kiracılar Doll Maker için uygun hedeflerdir.</p>`
+            }
+          },
+          {
+            id: 'tenant-list', title: { en: 'Tenant List', tr: 'Kiracı Listesi' },
+            body: {
+              en: `<div style="max-height:600px;overflow-y:auto;border:1px solid #1f1f2a;border-radius:6px;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead style="position:sticky;top:0;background:#13131a;">
+                  <tr style="border-bottom:2px solid #1f1f2a;">
+                    <th style="padding:8px 10px;text-align:left;color:#f87171;">Name</th>
+                    <th style="padding:8px 10px;text-align:center;color:#f87171;">Age</th>
+                    <th style="padding:8px 10px;text-align:center;color:#f87171;">Sex</th>
+                    <th style="padding:8px 10px;text-align:center;color:#f87171;">Doll</th>
+                    <th style="padding:8px 10px;text-align:left;color:#f87171;">Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Addyson Pearson</td><td style="padding:6px 10px;text-align:center;">32</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Has very LOUD dog. Barks a lot.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Alden Chambers</td><td style="padding:6px 10px;text-align:center;">56</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Always wears gloves</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Alfred Crosby</td><td style="padding:6px 10px;text-align:center;">51</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">You can hear the sounds of his mistress beating him into submission every Sunday and Thursday from 7pm-10pm. Would recommend ear plugs for those days.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Alice Shaw</td><td style="padding:6px 10px;text-align:center;">18</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Is a flute player</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Alonso Frost</td><td style="padding:6px 10px;text-align:center;">34</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Argues with wife</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Ashlynn Rangel</td><td style="padding:6px 10px;text-align:center;">27</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Studying for PHD, always pays on time.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Ayana Armstrong</td><td style="padding:6px 10px;text-align:center;">29</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Always wears black, very mysterious. Guy named Adam visits her often.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Brayden Kelly</td><td style="padding:6px 10px;text-align:center;">41</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Way too noisy, cops called several times for disturbances.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Brendan Davenport</td><td style="padding:6px 10px;text-align:center;">52</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Complaints from members staying at this apartment complex due to hearing strange noises.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Brenden Fox</td><td style="padding:6px 10px;text-align:center;">43</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Has severe body odor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Brennan Mcgee</td><td style="padding:6px 10px;text-align:center;">43</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Is clean</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Bria Lozano</td><td style="padding:6px 10px;text-align:center;">35</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Often comes drunk at night. Has a lot of bruises.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Carissa Whitehead</td><td style="padding:6px 10px;text-align:center;">42</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Has teenage kids, one is a typical teen and causes problems.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Carlos Moon</td><td style="padding:6px 10px;text-align:center;">64</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Creeps out female tenants</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Clare Holloway</td><td style="padding:6px 10px;text-align:center;">18</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Works late nights and always pays rent with cash.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Cristian Ross</td><td style="padding:6px 10px;text-align:center;">31</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Always smells peculiar (formaldehyde?)</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Dale Jackson</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Has track marks</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Damon Sullivan</td><td style="padding:6px 10px;text-align:center;">33</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Performs local volunteer work</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Dana Steele</td><td style="padding:6px 10px;text-align:center;">38</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Clean freak, really weird. Leaves shoes outside door.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Darren Alexander</td><td style="padding:6px 10px;text-align:center;">37</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Is a registered sex offender</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Dawson Blevins</td><td style="padding:6px 10px;text-align:center;">48</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Often has nieces visit him.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Deacon Woodward</td><td style="padding:6px 10px;text-align:center;">40</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Usually late on rent</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Delilah Walters</td><td style="padding:6px 10px;text-align:center;">37</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Havent seen in weeks. No response, mail is piling up.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Diya Marquez</td><td style="padding:6px 10px;text-align:center;">24</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Always has shady people around.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Drake Clay</td><td style="padding:6px 10px;text-align:center;">60</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Has one child. Female.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Emma Everett</td><td style="padding:6px 10px;text-align:center;">19</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Plumbing clogged again. Think she's doing it on purpose.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Erik Tucker</td><td style="padding:6px 10px;text-align:center;">51</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Currently overseas</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Fletcher Salazar</td><td style="padding:6px 10px;text-align:center;">38</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Probably a meth addict.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Hallie Nicholson</td><td style="padding:6px 10px;text-align:center;">22</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Is a night owl.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Haylie Morris</td><td style="padding:6px 10px;text-align:center;">39</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Has the consistency to talk everyones ear off.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Hillary Rocha</td><td style="padding:6px 10px;text-align:center;">40</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Works out a lot, always takes early morning jobs.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Hudson Raymond</td><td style="padding:6px 10px;text-align:center;">25</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Divorced</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Jack Ferguson</td><td style="padding:6px 10px;text-align:center;">51</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Wants to move two flights up</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Janiah Osborn</td><td style="padding:6px 10px;text-align:center;">23</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Recently made redundant. May be late on payment this month.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Jenny Sutton</td><td style="padding:6px 10px;text-align:center;">35</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Is a late payer... Likely an alcoholic apartment smells of strong liquor</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Jordyn Dalton</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Is currently out of town for family matters. Will be back at the end of the month.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Keith Cooke</td><td style="padding:6px 10px;text-align:center;">46</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Keeps some interesting "surprises" underneath the bathroom floorboards.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Kellen Blake</td><td style="padding:6px 10px;text-align:center;">26</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Works night shifts.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Kylie Hogan</td><td style="padding:6px 10px;text-align:center;">37</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Has two daughters.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Larissa Clay</td><td style="padding:6px 10px;text-align:center;">19</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Carries her chihuahua in her purse.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Lea Chen</td><td style="padding:6px 10px;text-align:center;">28</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Always orders take out, never leaves apartment.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Lilia Holder</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Hair smells like lavender</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Lilian Tyler</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Typical college drunk.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Londyn Morales</td><td style="padding:6px 10px;text-align:center;">41</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Very nice, always brings down cookies.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Lucas Holmes</td><td style="padding:6px 10px;text-align:center;">29</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">I hear strange noises... I have never heard anything like it before.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Marie Downs</td><td style="padding:6px 10px;text-align:center;">18</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Parents visit often, worried about her. Not sure about this one.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Mason Santiago</td><td style="padding:6px 10px;text-align:center;">73</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Walks with a limp.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Micah Patel</td><td style="padding:6px 10px;text-align:center;">59</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Sleep walks</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Miriam Schwartz</td><td style="padding:6px 10px;text-align:center;">29</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Neglects house maintenance</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Nash Huynh</td><td style="padding:6px 10px;text-align:center;">83</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Veteran</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Noe Willis</td><td style="padding:6px 10px;text-align:center;">33</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Aspiring singer, plays piano all day and sings.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Reese Beasley</td><td style="padding:6px 10px;text-align:center;">25</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Has a pet turtle, works as a nurse in the nearby hospital</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Richard Vincent</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">For sure not getting their security deposit back</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Ronnie Park</td><td style="padding:6px 10px;text-align:center;">29</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Since his wife's death he never goes outside.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Rosemary Holt</td><td style="padding:6px 10px;text-align:center;">36</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Watches adult films very loudly.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Shawn Green</td><td style="padding:6px 10px;text-align:center;">23</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Always pays rent 1 day early, and deathly silent, nice man though.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Shea Holden</td><td style="padding:6px 10px;text-align:center;">45</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Reeks of cigarettes, avid chain smoker.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Skylar Pennington</td><td style="padding:6px 10px;text-align:center;">27</td><td style="padding:6px 10px;text-align:center;">F</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Is out on vacation for 3 months</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Tommy Mata</td><td style="padding:6px 10px;text-align:center;">36</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Rarely comes out of apartment and is socially awkward.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Tommy Ryan</td><td style="padding:6px 10px;text-align:center;">43</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Has 2 kids, boy, girl.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Walker Johnston</td><td style="padding:6px 10px;text-align:center;">18</td><td style="padding:6px 10px;text-align:center;">M</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Constant problems with police</td></tr>
+                </tbody>
+              </table>
+              </div>`,
+              tr: `<div style="max-height:600px;overflow-y:auto;border:1px solid #1f1f2a;border-radius:6px;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead style="position:sticky;top:0;background:#13131a;">
+                  <tr style="border-bottom:2px solid #1f1f2a;">
+                    <th style="padding:8px 10px;text-align:left;color:#f87171;">İsim</th>
+                    <th style="padding:8px 10px;text-align:center;color:#f87171;">Yaş</th>
+                    <th style="padding:8px 10px;text-align:center;color:#f87171;">Cins</th>
+                    <th style="padding:8px 10px;text-align:center;color:#f87171;">Doll</th>
+                    <th style="padding:8px 10px;text-align:left;color:#f87171;">Not</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Addyson Pearson</td><td style="padding:6px 10px;text-align:center;">32</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Çok SESLİ bir köpeği var. Çok havlıyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Alden Chambers</td><td style="padding:6px 10px;text-align:center;">56</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Her zaman eldiven takıyor</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Alfred Crosby</td><td style="padding:6px 10px;text-align:center;">51</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Her Pazar ve Perşembe 19-22 arası metresinin onu dövdüğü duyuluyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Alice Shaw</td><td style="padding:6px 10px;text-align:center;">18</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Flüt çalıyor</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Alonso Frost</td><td style="padding:6px 10px;text-align:center;">34</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Karısıyla tartışıyor</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Ashlynn Rangel</td><td style="padding:6px 10px;text-align:center;">27</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Doktora yapıyor, kirasını her zaman zamanında öder.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Ayana Armstrong</td><td style="padding:6px 10px;text-align:center;">29</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Her zaman siyah giyer, çok gizemli. Adam adında biri sık sık ziyarete gelir.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Brayden Kelly</td><td style="padding:6px 10px;text-align:center;">41</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Çok gürültülü, polis birkaç kez arandı.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Brendan Davenport</td><td style="padding:6px 10px;text-align:center;">52</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Garip seslerle ilgili şikayetler. Son uyarı.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Brenden Fox</td><td style="padding:6px 10px;text-align:center;">43</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Şiddetli vücut kokusu var.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Brennan Mcgee</td><td style="padding:6px 10px;text-align:center;">43</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Temiz</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Bria Lozano</td><td style="padding:6px 10px;text-align:center;">35</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Geceleri sık sık sarhoş gelir. Çok sayıda morluğu var.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Carissa Whitehead</td><td style="padding:6px 10px;text-align:center;">42</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Genç çocukları var, biri tipik bir genç ve sorun çıkarıyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Carlos Moon</td><td style="padding:6px 10px;text-align:center;">64</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Kadın kiracıları ürkütüyor</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Clare Holloway</td><td style="padding:6px 10px;text-align:center;">18</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Geç saatlere kadar çalışır, kirasını her zaman nakit öder.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Cristian Ross</td><td style="padding:6px 10px;text-align:center;">31</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Tuhaf kokuyor (formaldehit?)</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Dale Jackson</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">İğne izleri var</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Damon Sullivan</td><td style="padding:6px 10px;text-align:center;">33</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Yerel gönüllü işlerinde çalışır</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Dana Steele</td><td style="padding:6px 10px;text-align:center;">38</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Temizlik manyağı, çok tuhaf. Ayakkabılarını kapının dışında bırakır.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Darren Alexander</td><td style="padding:6px 10px;text-align:center;">37</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Kayıtlı seks suçlusu</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Dawson Blevins</td><td style="padding:6px 10px;text-align:center;">48</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Sık sık yeğenleri ziyarete gelir.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Deacon Woodward</td><td style="padding:6px 10px;text-align:center;">40</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Genelde kirasını geç öder</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Delilah Walters</td><td style="padding:6px 10px;text-align:center;">37</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Haftalardır görülmüyor. Posta birikiyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Diya Marquez</td><td style="padding:6px 10px;text-align:center;">24</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Etrafında her zaman şüpheli insanlar var.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Drake Clay</td><td style="padding:6px 10px;text-align:center;">60</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Bir çocuğu var. Kız.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Emma Everett</td><td style="padding:6px 10px;text-align:center;">19</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Tıkanıklık yine giderildi. Bunu bilerek yaptığını düşünüyorum.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Erik Tucker</td><td style="padding:6px 10px;text-align:center;">51</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Şu anda yurtdışında</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Fletcher Salazar</td><td style="padding:6px 10px;text-align:center;">38</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Muhtemelen bir meth bağımlısı.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Hallie Nicholson</td><td style="padding:6px 10px;text-align:center;">22</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Gece kuşu.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Haylie Morris</td><td style="padding:6px 10px;text-align:center;">39</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Herkesin kulağını yeme konusunda tutarlı.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Hillary Rocha</td><td style="padding:6px 10px;text-align:center;">40</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Çok egzersiz yapar, her zaman erken işlere gider.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Hudson Raymond</td><td style="padding:6px 10px;text-align:center;">25</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Boşanmış</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Jack Ferguson</td><td style="padding:6px 10px;text-align:center;">51</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">İki kat yukarı taşınmak istiyor</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Janiah Osborn</td><td style="padding:6px 10px;text-align:center;">23</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Yeni işten çıkarıldı. Bu ay kira gecikebilir.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Jenny Sutton</td><td style="padding:6px 10px;text-align:center;">35</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Geç ödeyen biri... Muhtemelen alkolik, dairesinden sert içki kokuyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Jordyn Dalton</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Ailevi nedenlerle şehir dışında. Ay sonunda dönecek.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Keith Cooke</td><td style="padding:6px 10px;text-align:center;">46</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Banyo döşemelerinin altında ilginç "sürprizler" saklıyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Kellen Blake</td><td style="padding:6px 10px;text-align:center;">26</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Gece vardiyasında çalışıyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Kylie Hogan</td><td style="padding:6px 10px;text-align:center;">37</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">İki kızı var.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Larissa Clay</td><td style="padding:6px 10px;text-align:center;">19</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Çantasında chihuahua taşıyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Lea Chen</td><td style="padding:6px 10px;text-align:center;">28</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Her zaman paket servis söyler, asla evden çıkmaz.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Lilia Holder</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Saçı lavanta gibi kokuyor</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Lilian Tyler</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Tipik üniversiteli ayyaş.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Londyn Morales</td><td style="padding:6px 10px;text-align:center;">41</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Çok tatlı, her zaman kurabiye getirir.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Lucas Holmes</td><td style="padding:6px 10px;text-align:center;">29</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Garip sesler duyuyorum... Daha önce böyle bir şey duymadım.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Marie Downs</td><td style="padding:6px 10px;text-align:center;">18</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Ailesi sık ziyarete gelir, onun için endişeleniyorlar. Emin değilim.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Mason Santiago</td><td style="padding:6px 10px;text-align:center;">73</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Topallayarak yürüyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Micah Patel</td><td style="padding:6px 10px;text-align:center;">59</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Uykuda yürüyor</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Miriam Schwartz</td><td style="padding:6px 10px;text-align:center;">29</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Ev bakımını ihmal ediyor</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Nash Huynh</td><td style="padding:6px 10px;text-align:center;">83</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Gazi</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Noe Willis</td><td style="padding:6px 10px;text-align:center;">33</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Hırslı şarkıcı, bütün gün piyano çalar ve şarkı söyler.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Reese Beasley</td><td style="padding:6px 10px;text-align:center;">25</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Evcil kaplumbağası var, yakındaki hastanede hemşire.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Richard Vincent</td><td style="padding:6px 10px;text-align:center;">21</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Depozitosunu kesinlikle geri alamayacak</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Ronnie Park</td><td style="padding:6px 10px;text-align:center;">29</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Karısının ölümünden beri dışarı çıkmıyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Rosemary Holt</td><td style="padding:6px 10px;text-align:center;">36</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Yetişkin filmlerini çok yüksek sesle izliyor.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Shawn Green</td><td style="padding:6px 10px;text-align:center;">23</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Kirasını her zaman 1 gün erken öder, ölüm gibi sessiz.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Shea Holden</td><td style="padding:6px 10px;text-align:center;">45</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">Sigara kokuyor, amatör zincirleme içici.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Skylar Pennington</td><td style="padding:6px 10px;text-align:center;">27</td><td style="padding:6px 10px;text-align:center;">K</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">3 aylığına tatile çıktı</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Tommy Mata</td><td style="padding:6px 10px;text-align:center;">36</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Nadiren dairesinden çıkar, sosyal olarak garip.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Tommy Ryan</td><td style="padding:6px 10px;text-align:center;">43</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#4ade80;">&#10004;</td><td style="padding:6px 10px;">2 çocuğu var, erkek ve kız.</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:6px 10px;">Walker Johnston</td><td style="padding:6px 10px;text-align:center;">18</td><td style="padding:6px 10px;text-align:center;">E</td><td style="padding:6px 10px;text-align:center;color:#6b7280;">&mdash;</td><td style="padding:6px 10px;">Polisle sürekli sorun yaşıyor</td></tr>
+                </tbody>
+              </table>
+              </div>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'skybreak',
+        title: { en: 'Skybreak', tr: 'Skybreak' },
+        items: [
+          {
+            id: 'skybreak-overview', title: { en: 'Overview', tr: 'Genel Bakış' },
+            body: {
+              en: `<p>Skybreak is a tool purchased from the ZeroDay Market that helps you crack wifi networks more efficiently.</p>
+              <ul>
+                <li>Purchase from <span class="highlight">ZeroDay Market</span></li>
+                <li>Used during WEP network probing (<span class="cmd">probe &lt;BSSID&gt; 1 1000</span>)</li>
+                <li>Upgrade with WPA/WPA2 libraries for stronger networks</li>
+                <li>Higher security networks give more time and load websites faster</li>
+                <li>Use arrow keys to access command history</li>
+              </ul>`,
+              tr: `<p>Skybreak, ZeroDay Market'ten satın alınan ve wifi ağlarını daha verimli kırmana yardımcı olan bir araçtır.</p>
+              <ul>
+                <li><span class="highlight">ZeroDay Market</span>'ten satın alınır</li>
+                <li>WEP ağ problamasında kullanılır (<span class="cmd">probe &lt;BSSID&gt; 1 1000</span>)</li>
+                <li>WPA/WPA2 kütüphaneleriyle güçlü ağlara yükseltilebilir</li>
+                <li>Yüksek güvenlikli ağlar daha fazla süre verir ve web sitelerini daha hızlı yükler</li>
+                <li>Ok tuşlarıyla komut geçmişine erişilebilir</li>
+              </ul>`
+            }
+          },
+          {
+            id: 'wep', title: { en: 'WEP', tr: 'WEP' },
+            body: {
+              en: `<p>WEP networks are the weakest security network you can crack. They give slightly improved times over most free networks.</p>
+              <h3>${t('steps')}</h3>
+              <ol class="step-list">
+                <li>Type <span class="cmd">scan</span> to see available wifi networks</li>
+                <li>Type <span class="cmd">probe &lt;BSSID&gt; 1 1000</span> &mdash; Skybreak finds a vulnerable port</li>
+                <li>Type <span class="cmd">crack &lt;BSSID&gt; &lt;channel&gt; &lt;port&gt;</span> to get the password</li>
+              </ol>`,
+              tr: `<p>WEP ağları, kırabileceğin en zayıf güvenlik ağlarıdır. Çoğu ücretsiz ağa göre biraz daha iyi süreler verir.</p>
+              <h3>${t('steps')}</h3>
+              <ol class="step-list">
+                <li>Mevcut wifi ağlarını görmek için <span class="cmd">scan</span> yaz</li>
+                <li><span class="cmd">probe &lt;BSSID&gt; 1 1000</span> yaz &mdash; Skybreak açık port bulur</li>
+                <li><span class="cmd">crack &lt;BSSID&gt; &lt;channel&gt; &lt;port&gt;</span> yazarak şifreyi al</li>
+              </ol>`
+            }
+          },
+          {
+            id: 'wpawpa2', title: { en: 'WPA / WPA2', tr: 'WPA / WPA2' },
+            body: {
+              en: `<p>Hacking WPA or WPA2 networks starts similarly to WEP.</p>
+              <h3>${t('steps')}</h3>
+              <ol class="step-list">
+                <li>Type <span class="cmd">scan</span> to see available networks</li>
+                <li>Type <span class="cmd">inject &lt;BSSID&gt; &lt;channel&gt; &lt;packets&gt;</span> to inject packets</li>
+                <li>Type <span class="cmd">crack &lt;BSSID&gt; &lt;channel&gt;</span> to complete the crack</li>
+              </ol>
+              <div class="info-box"><strong>${t('warning')}:</strong> Sending too many packets in a short time will knock the network offline. Spread your injections over time.</div>`,
+              tr: `<p>WPA veya WPA2 ağlarını hacklemek WEP'e benzer şekilde başlar.</p>
+              <h3>${t('steps')}</h3>
+              <ol class="step-list">
+                <li>Mevcut ağları görmek için <span class="cmd">scan</span> yaz</li>
+                <li><span class="cmd">inject &lt;BSSID&gt; &lt;channel&gt; &lt;packets&gt;</span> yazarak paket enjekte et</li>
+                <li><span class="cmd">crack &lt;BSSID&gt; &lt;channel&gt;</span> yazarak şifreyi al</li>
+              </ol>
+              <div class="info-box"><strong>${t('warning')}:</strong> Kısa sürede çok fazla paket göndermek ağı çevrimdışı bırakır. Enjeksiyonlarını zamana yay.</div>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'exploits',
+        title: { en: 'Exploits', tr: 'Exploitler' },
+        items: [
+          {
+            id: 'wpa2quick', title: { en: 'WPA2 Quick Crack', tr: 'WPA2 Hızlı Kırma' },
+            body: {
+              en: `<p>Skip the injection phase for WPA/WPA2 networks:</p>
+              <ol class="step-list">
+                <li>Find the BSSID of your target WPA/WPA2 network</li>
+                <li>Type and copy: <span class="cmd">probe &lt;BSSID&gt; 1 1</span></li>
+                <li>Start cracking a WEP network</li>
+                <li>Before the crack completes, paste and execute the copied command</li>
+              </ol>
+              <p>If done correctly, Skybreak will show a port range error but then display the target network's password.</p>`,
+              tr: `<p>WPA/WPA2 ağları için enjeksiyon aşamasını atla:</p>
+              <ol class="step-list">
+                <li>Hedef WPA/WPA2 ağının BSSID'sini bul</li>
+                <li>Şu komutu yaz ve kopyala: <span class="cmd">probe &lt;BSSID&gt; 1 1</span></li>
+                <li>Bir WEP ağını kırmaya başla</li>
+                <li>Kırma tamamlanmadan önce kopyaladığın komutu yapıştır ve çalıştır</li>
+              </ol>
+              <p>Doğru yapılırsa Skybreak port hatası gösterir ama hedef ağın şifresini verir.</p>`
+            }
+          },
+          {
+            id: 'windowkeycue', title: { en: 'Window Key Cue', tr: 'Pencere Anahtar İpucu' },
+            body: {
+              en: `<p>The window to the left of your desk opens based on difficulty points (every 3 points).</p>
+              <p><span class="highlight">Exploit:</span> If the window opens right after you visit a site, that site contains a key. Can also be used to rule out sites if the window doesn't open.</p>
+              <p>Doesn't work in 1337 mode (you start with 8 difficulty points).</p>`,
+              tr: `<p>Masanın solundaki pencere zorluk puanlarına göre açılır (her 3 puanda).</p>
+              <p><span class="highlight">Exploit:</span> Bir siteye girdikten hemen sonra pencere açılırsa, o sitede anahtar var demektir. Pencere açılmazsa siteyi eleyebilirsin.</p>
+              <p>1337 modunda çalışmaz (8 zorluk puanıyla başlarsın).</p>`
+            }
+          },
+          {
+            id: 'forcehack', title: { en: 'Force Hacking', tr: 'Zorla Hack' },
+            body: {
+              en: `<p>Trigger additional hacks by repeatedly refreshing a dead website.</p>
+              <p>The game has a chance to trigger a hack when a dead page loads. Cooldown is <span class="highlight">30 seconds</span> (was 1 second in older patches).</p>
+              <p>Useful for earning DosCoin if you have backdoors.</p>`,
+              tr: `<p>Ölü bir web sitesini sürekli yenileyerek ek hack'ler tetikleyebilirsin.</p>
+              <p>Ölü sayfa yüklendiğinde oyunun hack tetikleme şansı vardır. Bekleme süresi <span class="highlight">30 saniye</span> (eski yamalarda 1 saniyeydi).</p>
+              <p>Backdoor'un varsa DosCoin kazanmak için kullanışlıdır.</p>`
+            }
+          },
+          {
+            id: 'godspot', title: { en: 'God Spot', tr: 'God Spot' },
+            body: {
+              en: `<p>A mysterious VPN location that gives <span class="highlight">277 DosCoin every 2770 seconds</span> (1 DosCoin per 10 seconds).</p>
+              <p>How to find it:</p>
+              <ol>
+                <li>Place a VPN in a red location</li>
+                <li>After a few seconds, move to a new red location</li>
+                <li>Repeat a few times, then check your balance</li>
+                <li>If it increased significantly, go back and trial-and-error the exact spot</li>
+              </ol>`,
+              tr: `<p>Gizemli bir VPN konumu. <span class="highlight">2770 saniyede 277 DosCoin</span> verir (saniyede 1 DosCoin).</p>
+              <p>Nasıl bulunur:</p>
+              <ol>
+                <li>VPN'i kırmızı bir konuma yerleştir</li>
+                <li>Birkaç saniye sonra yeni kırmızı konuma taşı</li>
+                <li>Birkaç kez tekrarla, bakiyeni kontrol et</li>
+                <li>Belirgin arttıysa son yerlerini dene ve tam noktayı bul</li>
+              </ol>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'protips',
+        title: { en: 'Pro Tips', tr: 'Pro Taktikler' },
+        items: [
+          {
+            id: 'motionsensor', title: { en: 'Motion Sensor', tr: 'Motion Sensor' },
+            body: {
+              en: `<div style="text-align:center;margin-bottom:12px;"><img src="Assets/motion.png" alt="Motion Sensor placement" style="max-width:500px;width:100%;border-radius:8px;border:1px solid #1f1f2a;"></div>
+              <h3>Motion Sensor Placement</h3>
+              <p>The Hitman can approach from either the <span class="highlight">stairs</span> or the <span class="highlight">elevator</span>. Normally you'd need <span class="highlight">2 motion sensors</span> (one at each end of the hallway).</p>
+              <p><span class="highlight">Pro tip:</span> Instead, place your motion sensor directly in front of your apartment door, near the <span class="highlight">keyhole</span>. Since the Hitman must bend down to pick the lock, the sensor will trigger regardless of which direction he comes from. This saves you from buying a second sensor!</p>`,
+              tr: `<div style="text-align:center;margin-bottom:12px;"><img src="Assets/motion.png" alt="Motion Sensor yerleşimi" style="max-width:500px;width:100%;border-radius:8px;border:1px solid #1f1f2a;"></div>
+              <h3>Motion Sensor Yerleşimi</h3>
+              <p>Hitman koridorda ya <span class="highlight">merdivenden</span> ya da <span class="highlight">asansörden</span> gelebilir. Normalde koridorun iki ucuna <span class="highlight">2 motion sensor</span> koyman gerekir.</p>
+              <p><span class="highlight">Pro taktik:</span> Bunun yerine, motion sensor'u doğrudan kapının önüne, <span class="highlight">kilit deliğinin</span> oraya koy. Hitman hangi taraftan gelirse gelsin kapıyı açmak için eğildiğinde sensör tetiklenecektir. Böylece 2. sensörü satın alma derdinden kurtulursun!</p>`
+            }
+          },
+          {
+            id: 'keycue', title: { en: 'Key Cue', tr: 'Key Cue' },
+            body: {
+              en: `<h3>Key Cue &mdash; Find Keys Instantly</h3>
+              <p>The <span class="highlight">Key Cue</span> is a ZeroDay Market addon for the A.N.N. browser. It detects if the currently loaded page contains a key and shows a <span class="highlight">key icon</span> in the bottom-right corner of the browser.</p>
+              <h3>How to use</h3>
+              <ol>
+                <li>Purchase <span class="highlight">Key Cue</span> from ZeroDay Market</li>
+                <li>Browse websites as usual</li>
+                <li>If the key icon appears &mdash; there is a key somewhere on that page</li>
+                <li>Check <span class="highlight">plain sight</span>, <span class="highlight">source code</span>, and <span class="highlight">clickpoints</span></li>
+              </ol>
+              <div class="info-box"><strong>${t('note')}:</strong> Key Cue only tells you IF a key exists on the page, not WHERE. You still need to find it yourself!</div>`,
+              tr: `<h3>Key Cue &mdash; Anahtarları Anında Bul</h3>
+              <p><span class="highlight">Key Cue</span>, ZeroDay Market'te satılan bir A.N.N. tarayıcı eklentisidir. Sayfada anahtar olup olmadığını algılar ve tarayıcının sağ alt köşesinde bir <span class="highlight">anahtar ikonu</span> gösterir.</p>
+              <h3>Kullanım</h3>
+              <ol>
+                <li>ZeroDay Market'ten <span class="highlight">Key Cue</span> satın al</li>
+                <li>Web sitelerinde normal şekilde gez</li>
+                <li>Anahtar ikonu belirirse &mdash; sayfada bir anahtar var demektir</li>
+                <li><span class="highlight">Göz önünü</span>, <span class="highlight">kaynak kodunu</span> ve <span class="highlight">tık noktalarını</span> kontrol et</li>
+              </ol>
+              <div class="info-box"><strong>${t('note')}:</strong> Key Cue sadece sayfada anahtar OLDUĞUNU söyler, NEREDE olduğunu değil. Onu sen bulman gerek!</div>`
+            }
+          },
+          {
+            id: 'windowkeycue', title: { en: 'Window Key Cue', tr: 'Pencere İpucu' },
+            body: {
+              en: `<h3>Window Key Cue &mdash; Free Key Detector</h3>
+              <p>If you can't afford Key Cue, watch the <span class="highlight">window</span> to the left of your desk. It opens based on a <span class="highlight">difficulty point</span> system:</p>
+              <ul>
+                <li>+1 point for each key found</li>
+                <li>+1 point for every 3 forced hacks</li>
+                <li>Window opens every <span class="highlight">3 points</span></li>
+              </ul>
+              <p><span class="highlight">The trick:</span> If the window opens immediately after visiting a website, that site contains a key. You can also use this to <span class="highlight">eliminate</span> sites that don't trigger the window.</p>
+              <div class="info-box"><strong>${t('note')}:</strong> Does not work in 1337 mode &mdash; you start with 8 difficulty points so the window is always open.</div>`,
+              tr: `<h3>Pencere İpucu &mdash; Ücretsiz Anahtar Dedektörü</h3>
+              <p>Key Cue'ye paran yetmiyorsa masanın solundaki <span class="highlight">pencereyi</span> izle. <span class="highlight">Zorluk puanı</span> sistemine göre açılır:</p>
+              <ul>
+                <li>Her anahtar bulmada +1 puan</li>
+                <li>Her 3 force hack'te +1 puan</li>
+                <li>Pencere her <span class="highlight">3 puanda</span> bir açılır</li>
+              </ul>
+              <p><span class="highlight">Taktik:</span> Bir siteye girdikten hemen sonra pencere açılırsa, o sitede anahtar var demektir. Pencere açılmazsa o siteyi <span class="highlight">elenebilirsin</span>.</p>
+              <div class="info-box"><strong>${t('note')}:</strong> 1337 modunda çalışmaz &mdash; 8 zorluk puanıyla başlarsın, pencere hep açık.</div>`
+            }
+          },
+          {
+            id: 'forcehackfarm', title: { en: 'Force Hack Farming', tr: 'Force Hack ile Para' },
+            body: {
+              en: `<h3>DosCoin Farming with Backdoors</h3>
+              <p>The best way to earn DosCoin is combining <span class="highlight">Backdoor Hacks</span> with <span class="highlight">Force Hacking</span>.</p>
+              <h3>How it works</h3>
+              <ol>
+                <li>Buy <span class="highlight">Backdoor Hacks</span> from ZeroDay Market</li>
+                <li>Find a <span class="highlight">dead website</span> (a site that doesn't load properly)</li>
+                <li>Refresh it repeatedly &mdash; each refresh has a chance to trigger a hack</li>
+                <li>When a hack triggers, intentionally <span class="highlight">fail ZoneWall</span> to get a secondary hack</li>
+                <li>Beat the secondary hack &mdash; your Backdoor Hack converts it into <span class="highlight">DosCoin</span></li>
+              </ol>
+              <div class="info-box"><strong>${t('note')}:</strong> There is a <span class="highlight">30 second cooldown</span> between force hack attempts. Keep a dead site open and refresh it periodically.</div>
+              <p>This strategy can net you <span class="highlight">hundreds of DosCoin</span> in a single run, making it easy to afford VPNs, Skybreak upgrades, and other essentials.</p>`,
+              tr: `<h3>Backdoor ile DosCoin Kasma</h3>
+              <p>Para kazanmanın en iyi yolu <span class="highlight">Backdoor Hack</span> ile <span class="highlight">Force Hack</span>'i birleştirmektir.</p>
+              <h3>Nasıl yapılır</h3>
+              <ol>
+                <li>ZeroDay Market'ten <span class="highlight">Backdoor Hack</span> satın al</li>
+                <li>Bir <span class="highlight">ölü site</span> bul (düzgün yüklenmeyen bir site)</li>
+                <li>Sürekli yenile &mdash; her yenilemede hack tetiklenme şansı var</li>
+                <li>Hack tetiklendiğinde <span class="highlight">ZoneWall</span>'u bilerek başarısız yap</li>
+                <li>İkincil hack'i geç &mdash; Backdoor Hack bunu <span class="highlight">DosCoin</span>'e çevirir</li>
+              </ol>
+              <div class="info-box"><strong>${t('note')}:</strong> Force hack denemeleri arasında <span class="highlight">30 saniye bekleme</span> vardır. Ölü bir siteyi açık tut ve periyodik olarak yenile.</div>
+              <p>Bu stratejiyle tek bir oyunda <span class="highlight">yüzlerce DosCoin</span> kazanabilir, VPN'ler, Skybreak yükseltmeleri ve diğer ihtiyaçları rahatça karşılayabilirsin.</p>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'wifi',
+        title: { en: 'WiFi Networks', tr: 'WiFi Ağları' },
+        items: [
+          {
+            id: 'wifi-overview', title: { en: 'Overview', tr: 'Genel Bakış' },
+            body: {
+              en: `<p>WiFi networks are organized by <span class="highlight">security level</span> and <span class="highlight">dongle range</span>. You need the right Skybreak library to crack WEP/WPA/WPA2 networks.</p>
+              <p><span class="highlight">Dongle positions:</span> 0=Desk, 1=Window, 2=Bedside, 3=Balcony</p>
+              <ul>
+                <li><span class="highlight">Level 0 (Free)</span> &mdash; No cracking needed, but short track times</li>
+                <li><span class="highlight">Level 1 (WEP)</span> &mdash; Basic Skybreak, probe + crack</li>
+                <li><span class="highlight">Level 2 (WPA)</span> &mdash; Skybreak WPA lib, inject + crack</li>
+                <li><span class="highlight">Level 3 (WPA2)</span> &mdash; Skybreak WPA2 lib, inject + crack</li>
+              </ul>`,
+              tr: `<p>WiFi ağları <span class="highlight">güvenlik seviyesine</span> ve <span class="highlight">dongle menziline</span> göre düzenlenmiştir. WEP/WPA/WPA2 ağlarını kırmak için doğru Skybreak kütüphanesine ihtiyacın var.</p>
+              <p><span class="highlight">Dongle pozisyonları:</span> 0=Masa, 1=Pencere, 2=Komidin, 3=Balkon</p>
+              <ul>
+                <li><span class="highlight">Seviye 0 (Ücretsiz)</span> &mdash; Kırmaya gerek yok, kısa takip süresi</li>
+                <li><span class="highlight">Seviye 1 (WEP)</span> &mdash; Temel Skybreak, probe + crack</li>
+                <li><span class="highlight">Seviye 2 (WPA)</span> &mdash; Skybreak WPA lib, inject + crack</li>
+                <li><span class="highlight">Seviye 3 (WPA2)</span> &mdash; Skybreak WPA2 lib, inject + crack</li>
+              </ul>`
+            }
+          },
+          {
+            id: 'wifi-free', title: { en: 'Free Networks', tr: 'Ücretsiz Ağlar' },
+            body: {
+              en: `<p>No cracking needed. Just connect and browse.</p>
+              <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">Name</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Rng</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Track (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Chance</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Ping</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">TP-LINK_8907_5G</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">977</td><td style="padding:4px 8px;text-align:center;">88%</td><td style="padding:4px 8px;text-align:center;">70</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">TC8717T10</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">443</td><td style="padding:4px 8px;text-align:center;">82%</td><td style="padding:4px 8px;text-align:center;">77</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DDW35363</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">482</td><td style="padding:4px 8px;text-align:center;">89%</td><td style="padding:4px 8px;text-align:center;">80</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">FreeWifi7899</td><td style="padding:4px 8px;text-align:center;">2</td><td style="padding:4px 8px;text-align:center;">522</td><td style="padding:4px 8px;text-align:center;">75%</td><td style="padding:4px 8px;text-align:center;">78</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">doody</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">630</td><td style="padding:4px 8px;text-align:center;">70%</td><td style="padding:4px 8px;text-align:center;">60</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">FreeWifiNoVirus</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">310</td><td style="padding:4px 8px;text-align:center;">95%</td><td style="padding:4px 8px;text-align:center;">70</td></tr>
+                </tbody>
+              </table>
+              </div>`,
+              tr: `<p>Kırmaya gerek yok. Bağlan ve gez.</p>
+              <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">İsim</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Menz</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Takip (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Şans</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Ping</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">TP-LINK_8907_5G</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">977</td><td style="padding:4px 8px;text-align:center;">88%</td><td style="padding:4px 8px;text-align:center;">70</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">TC8717T10</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">443</td><td style="padding:4px 8px;text-align:center;">82%</td><td style="padding:4px 8px;text-align:center;">77</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DDW35363</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">482</td><td style="padding:4px 8px;text-align:center;">89%</td><td style="padding:4px 8px;text-align:center;">80</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">FreeWifi7899</td><td style="padding:4px 8px;text-align:center;">2</td><td style="padding:4px 8px;text-align:center;">522</td><td style="padding:4px 8px;text-align:center;">75%</td><td style="padding:4px 8px;text-align:center;">78</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">doody</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">630</td><td style="padding:4px 8px;text-align:center;">70%</td><td style="padding:4px 8px;text-align:center;">60</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">FreeWifiNoVirus</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">310</td><td style="padding:4px 8px;text-align:center;">95%</td><td style="padding:4px 8px;text-align:center;">70</td></tr>
+                </tbody>
+              </table>
+              </div>`
+            }
+          },
+          {
+            id: 'wifi-wep', title: { en: 'WEP Networks', tr: 'WEP Ağları' },
+            body: {
+              en: `<p>Requires basic Skybreak. Use <span class="cmd">probe</span> then <span class="cmd">crack</span>.</p>
+              <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">Name</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Rng</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Track (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Chance</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Port Range</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SSWIFI</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">376</td><td style="padding:4px 8px;text-align:center;">83%</td><td style="padding:4px 8px;text-align:center;">260-300</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">D59709</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">312</td><td style="padding:4px 8px;text-align:center;">65%</td><td style="padding:4px 8px;text-align:center;">600-750</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">PWF1382445</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">543</td><td style="padding:4px 8px;text-align:center;">65%</td><td style="padding:4px 8px;text-align:center;">500-675</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Chanyia</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">477</td><td style="padding:4px 8px;text-align:center;">70%</td><td style="padding:4px 8px;text-align:center;">350-550</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Flter</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">565</td><td style="padding:4px 8px;text-align:center;">85%</td><td style="padding:4px 8px;text-align:center;">900-975</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SuddenLink990</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">720</td><td style="padding:4px 8px;text-align:center;">60%</td><td style="padding:4px 8px;text-align:center;">485-715</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">WIFIAF1A5D</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">675</td><td style="padding:4px 8px;text-align:center;">85%</td><td style="padding:4px 8px;text-align:center;">455-520</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">tedata</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">674</td><td style="padding:4px 8px;text-align:center;">69%</td><td style="padding:4px 8px;text-align:center;">145-210</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">mycci7471</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">705</td><td style="padding:4px 8px;text-align:center;">74%</td><td style="padding:4px 8px;text-align:center;">375-830</td></tr>
+                </tbody>
+              </table>
+              </div>`,
+              tr: `<p>Temel Skybreak gerekir. <span class="cmd">probe</span> ardından <span class="cmd">crack</span> kullan.</p>
+              <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">İsim</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Menz</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Takip (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Şans</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Port</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SSWIFI</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">376</td><td style="padding:4px 8px;text-align:center;">83%</td><td style="padding:4px 8px;text-align:center;">260-300</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">D59709</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">312</td><td style="padding:4px 8px;text-align:center;">65%</td><td style="padding:4px 8px;text-align:center;">600-750</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">PWF1382445</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">543</td><td style="padding:4px 8px;text-align:center;">65%</td><td style="padding:4px 8px;text-align:center;">500-675</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Chanyia</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">477</td><td style="padding:4px 8px;text-align:center;">70%</td><td style="padding:4px 8px;text-align:center;">350-550</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Flter</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">565</td><td style="padding:4px 8px;text-align:center;">85%</td><td style="padding:4px 8px;text-align:center;">900-975</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SuddenLink990</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">720</td><td style="padding:4px 8px;text-align:center;">60%</td><td style="padding:4px 8px;text-align:center;">485-715</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">WIFIAF1A5D</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">675</td><td style="padding:4px 8px;text-align:center;">85%</td><td style="padding:4px 8px;text-align:center;">455-520</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">tedata</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">674</td><td style="padding:4px 8px;text-align:center;">69%</td><td style="padding:4px 8px;text-align:center;">145-210</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">mycci7471</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">705</td><td style="padding:4px 8px;text-align:center;">74%</td><td style="padding:4px 8px;text-align:center;">375-830</td></tr>
+                </tbody>
+              </table>
+              </div>`
+            }
+          },
+          {
+            id: 'wifi-wpa', title: { en: 'WPA Networks', tr: 'WPA Ağları' },
+            body: {
+              en: `<p>Requires Skybreak WPA lib. Use <span class="cmd">inject</span> then <span class="cmd">crack</span>.</p>
+              <div style="overflow-x:auto;max-height:500px;overflow-y:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead style="position:sticky;top:0;background:#13131a;"><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">Name</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Rng</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Track (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Chance</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Inject</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DA3CHICKZ</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">401</td><td style="padding:4px 8px;text-align:center;">48%</td><td style="padding:4px 8px;text-align:center;">99/7/61/450-670</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">UAPPY-FI</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">484</td><td style="padding:4px 8px;text-align:center;">49%</td><td style="padding:4px 8px;text-align:center;">96/11/39/620-745</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Khaled</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">541</td><td style="padding:4px 8px;text-align:center;">63%</td><td style="padding:4px 8px;text-align:center;">42/8/41/100-360</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">NetflxnChillByMyself</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">820</td><td style="padding:4px 8px;text-align:center;">40%</td><td style="padding:4px 8px;text-align:center;">100/3/58/510-675</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DevShareTWO</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">726</td><td style="padding:4px 8px;text-align:center;">44%</td><td style="padding:4px 8px;text-align:center;">170/5/62/650-950</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">WIRELESSNET2</td><td style="padding:4px 8px;text-align:center;">2</td><td style="padding:4px 8px;text-align:center;">550</td><td style="padding:4px 8px;text-align:center;">63%</td><td style="padding:4px 8px;text-align:center;">146/7/58/855-980</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">FBI Survellance Van</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">645</td><td style="padding:4px 8px;text-align:center;">65%</td><td style="padding:4px 8px;text-align:center;">61/9/43/220-475</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Ataua</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">786</td><td style="padding:4px 8px;text-align:center;">50%</td><td style="padding:4px 8px;text-align:center;">78/9/47/230-530</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">swsecure</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">626</td><td style="padding:4px 8px;text-align:center;">56%</td><td style="padding:4px 8px;text-align:center;">63/7/41/275-320</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">ali</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">464</td><td style="padding:4px 8px;text-align:center;">46%</td><td style="padding:4px 8px;text-align:center;">79/5/72/540-800</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SENDemo</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">634</td><td style="padding:4px 8px;text-align:center;">54%</td><td style="padding:4px 8px;text-align:center;">78/6/78/87-660</td></tr>
+                </tbody>
+              </table>
+              </div>`,
+              tr: `<p>Skybreak WPA lib gerekir. <span class="cmd">inject</span> ardından <span class="cmd">crack</span> kullan.</p>
+              <div style="overflow-x:auto;max-height:500px;overflow-y:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead style="position:sticky;top:0;background:#13131a;"><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">İsim</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Menz</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Takip (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Şans</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Enjeksiyon</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DA3CHICKZ</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">401</td><td style="padding:4px 8px;text-align:center;">48%</td><td style="padding:4px 8px;text-align:center;">99/7/61/450-670</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">UAPPY-FI</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">484</td><td style="padding:4px 8px;text-align:center;">49%</td><td style="padding:4px 8px;text-align:center;">96/11/39/620-745</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Khaled</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">541</td><td style="padding:4px 8px;text-align:center;">63%</td><td style="padding:4px 8px;text-align:center;">42/8/41/100-360</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">NetflxnChillByMyself</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">820</td><td style="padding:4px 8px;text-align:center;">40%</td><td style="padding:4px 8px;text-align:center;">100/3/58/510-675</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DevShareTWO</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">726</td><td style="padding:4px 8px;text-align:center;">44%</td><td style="padding:4px 8px;text-align:center;">170/5/62/650-950</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">WIRELESSNET2</td><td style="padding:4px 8px;text-align:center;">2</td><td style="padding:4px 8px;text-align:center;">550</td><td style="padding:4px 8px;text-align:center;">63%</td><td style="padding:4px 8px;text-align:center;">146/7/58/855-980</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">FBI Survellance Van</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">645</td><td style="padding:4px 8px;text-align:center;">65%</td><td style="padding:4px 8px;text-align:center;">61/9/43/220-475</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Ataua</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">786</td><td style="padding:4px 8px;text-align:center;">50%</td><td style="padding:4px 8px;text-align:center;">78/9/47/230-530</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">swsecure</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">626</td><td style="padding:4px 8px;text-align:center;">56%</td><td style="padding:4px 8px;text-align:center;">63/7/41/275-320</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">ali</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">464</td><td style="padding:4px 8px;text-align:center;">46%</td><td style="padding:4px 8px;text-align:center;">79/5/72/540-800</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SENDemo</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">634</td><td style="padding:4px 8px;text-align:center;">54%</td><td style="padding:4px 8px;text-align:center;">78/6/78/87-660</td></tr>
+                </tbody>
+              </table>
+              </div>`
+            }
+          },
+          {
+            id: 'wifi-wpa2', title: { en: 'WPA2 Networks', tr: 'WPA2 Ağları' },
+            body: {
+              en: `<p>Requires Skybreak WPA2 lib. Use <span class="cmd">inject</span> then <span class="cmd">crack</span>.</p>
+              <div style="overflow-x:auto;max-height:500px;overflow-y:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead style="position:sticky;top:0;background:#13131a;"><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">Name</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Rng</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Track (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Chance</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Inject</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Ethical_Hacker</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">1038</td><td style="padding:4px 8px;text-align:center;">29%</td><td style="padding:4px 8px;text-align:center;">83/3/66/660-840</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">YDidIOrderThisWater</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">861</td><td style="padding:4px 8px;text-align:center;">29%</td><td style="padding:4px 8px;text-align:center;">67/6/37/797-971</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SnuffBox</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">1185</td><td style="padding:4px 8px;text-align:center;">26%</td><td style="padding:4px 8px;text-align:center;">64/12/29/600-808</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">MaxiumBlack</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">710</td><td style="padding:4px 8px;text-align:center;">43%</td><td style="padding:4px 8px;text-align:center;">29/10/32/300-450</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Bring Beer to 504</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">969</td><td style="padding:4px 8px;text-align:center;">36%</td><td style="padding:4px 8px;text-align:center;">78/3/53/890-990</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">KPN Fon</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">749</td><td style="padding:4px 8px;text-align:center;">35%</td><td style="padding:4px 8px;text-align:center;">4/4/51/50-98</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SilenceOfTheLANS</td><td style="padding:4px 8px;text-align:center;">2</td><td style="padding:4px 8px;text-align:center;">765</td><td style="padding:4px 8px;text-align:center;">43%</td><td style="padding:4px 8px;text-align:center;">85/7/30/820-950</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DrAdelDink</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">870</td><td style="padding:4px 8px;text-align:center;">35%</td><td style="padding:4px 8px;text-align:center;">54/10/29/432-790</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">TellMyWifiLoveHer</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">848</td><td style="padding:4px 8px;text-align:center;">26%</td><td style="padding:4px 8px;text-align:center;">19/8/47/100-300</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">PHATCLOUD5</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">1029</td><td style="padding:4px 8px;text-align:center;">30%</td><td style="padding:4px 8px;text-align:center;">63/7/57/500-708</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">RideThisCrazyWave</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">774</td><td style="padding:4px 8px;text-align:center;">28%</td><td style="padding:4px 8px;text-align:center;">74/10/34/477-945</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">WINSLOWS</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">592</td><td style="padding:4px 8px;text-align:center;">45%</td><td style="padding:4px 8px;text-align:center;">19/4/41/154-249</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">JonesLaw</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">745</td><td style="padding:4px 8px;text-align:center;">41%</td><td style="padding:4px 8px;text-align:center;">33/11/36/250-477</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Big Dave Network</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">791</td><td style="padding:4px 8px;text-align:center;">32%</td><td style="padding:4px 8px;text-align:center;">34/8/37/273-506</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DOSNET</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">1500</td><td style="padding:4px 8px;text-align:center;">5%</td><td style="padding:4px 8px;text-align:center;">49/15/80/950-999</td></tr>
+                </tbody>
+              </table>
+              </div>`,
+              tr: `<p>Skybreak WPA2 lib gerekir. <span class="cmd">inject</span> ardından <span class="cmd">crack</span> kullan.</p>
+              <div style="overflow-x:auto;max-height:500px;overflow-y:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead style="position:sticky;top:0;background:#13131a;"><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">İsim</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Menz</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Takip (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Şans</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Enjeksiyon</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Ethical_Hacker</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">1038</td><td style="padding:4px 8px;text-align:center;">29%</td><td style="padding:4px 8px;text-align:center;">83/3/66/660-840</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">YDidIOrderThisWater</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">861</td><td style="padding:4px 8px;text-align:center;">29%</td><td style="padding:4px 8px;text-align:center;">67/6/37/797-971</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SnuffBox</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">1185</td><td style="padding:4px 8px;text-align:center;">26%</td><td style="padding:4px 8px;text-align:center;">64/12/29/600-808</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">MaxiumBlack</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">710</td><td style="padding:4px 8px;text-align:center;">43%</td><td style="padding:4px 8px;text-align:center;">29/10/32/300-450</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Bring Beer to 504</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">969</td><td style="padding:4px 8px;text-align:center;">36%</td><td style="padding:4px 8px;text-align:center;">78/3/53/890-990</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">KPN Fon</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">749</td><td style="padding:4px 8px;text-align:center;">35%</td><td style="padding:4px 8px;text-align:center;">4/4/51/50-98</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">SilenceOfTheLANS</td><td style="padding:4px 8px;text-align:center;">2</td><td style="padding:4px 8px;text-align:center;">765</td><td style="padding:4px 8px;text-align:center;">43%</td><td style="padding:4px 8px;text-align:center;">85/7/30/820-950</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DrAdelDink</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">870</td><td style="padding:4px 8px;text-align:center;">35%</td><td style="padding:4px 8px;text-align:center;">54/10/29/432-790</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">TellMyWifiLoveHer</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">848</td><td style="padding:4px 8px;text-align:center;">26%</td><td style="padding:4px 8px;text-align:center;">19/8/47/100-300</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">PHATCLOUD5</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">1029</td><td style="padding:4px 8px;text-align:center;">30%</td><td style="padding:4px 8px;text-align:center;">63/7/57/500-708</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">RideThisCrazyWave</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">774</td><td style="padding:4px 8px;text-align:center;">28%</td><td style="padding:4px 8px;text-align:center;">74/10/34/477-945</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">WINSLOWS</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">592</td><td style="padding:4px 8px;text-align:center;">45%</td><td style="padding:4px 8px;text-align:center;">19/4/41/154-249</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">JonesLaw</td><td style="padding:4px 8px;text-align:center;">1</td><td style="padding:4px 8px;text-align:center;">745</td><td style="padding:4px 8px;text-align:center;">41%</td><td style="padding:4px 8px;text-align:center;">33/11/36/250-477</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Big Dave Network</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">791</td><td style="padding:4px 8px;text-align:center;">32%</td><td style="padding:4px 8px;text-align:center;">34/8/37/273-506</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DOSNET</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">1500</td><td style="padding:4px 8px;text-align:center;">5%</td><td style="padding:4px 8px;text-align:center;">49/15/80/950-999</td></tr>
+                </tbody>
+              </table>
+              </div>`
+            }
+          },
+          {
+            id: 'wifi-secret', title: { en: 'Secret Networks', tr: 'Gizli Ağlar' },
+            body: {
+              en: `<p>These networks have special properties:</p>
+              <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">Name</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Lv</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Track (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Chance</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Inject</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DonaldsWifi</td><td style="padding:4px 8px;text-align:center;">2</td><td style="padding:4px 8px;text-align:center;">824</td><td style="padding:4px 8px;text-align:center;">65%</td><td style="padding:4px 8px;text-align:center;">29/12/46/55-180</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Hidden Network</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">743</td><td style="padding:4px 8px;text-align:center;">21%</td><td style="padding:4px 8px;text-align:center;">27/8/76/400-556</td></tr>
+                </tbody>
+              </table>
+              </div>`,
+              tr: `<p>Bu ağların özel özellikleri vardır:</p>
+              <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead><tr style="border-bottom:2px solid #1f1f2a;">
+                  <th style="padding:6px 8px;text-align:left;color:#f87171;">İsim</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Sv</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Takip (s)</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Şans</th>
+                  <th style="padding:6px 8px;text-align:center;color:#f87171;">Enjeksiyon</th>
+                </tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">DonaldsWifi</td><td style="padding:4px 8px;text-align:center;">2</td><td style="padding:4px 8px;text-align:center;">824</td><td style="padding:4px 8px;text-align:center;">65%</td><td style="padding:4px 8px;text-align:center;">29/12/46/55-180</td></tr>
+                  <tr style="border-bottom:1px solid #1a1a24;"><td style="padding:4px 8px;">Hidden Network</td><td style="padding:4px 8px;text-align:center;">3</td><td style="padding:4px 8px;text-align:center;">743</td><td style="padding:4px 8px;text-align:center;">21%</td><td style="padding:4px 8px;text-align:center;">27/8/76/400-556</td></tr>
+                </tbody>
+              </table>
+              </div>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'websites',
+        title: { en: 'Websites', tr: 'Siteler' },
+        items: [
+          {
+            id: 'web-overview', title: { en: 'Overview', tr: 'Genel Bakış' },
+            body: {
+              en: `<p>The game has <span class="highlight">60+ websites</span> spread across 3 Deep Wikis. Most are always available, but some are time-restricted and can only be accessed during certain minutes of each hour.</p>
+              <p>Each site may contain:</p>
+              <ul>
+                <li><span class="highlight">Keys</span> &mdash; Found in plain sight, source code, or behind clickpoints</li>
+                <li><span class="highlight">Wiki links</span> &mdash; Link to Deep Wiki #2 or #3</li>
+                <li><span class="highlight">Sub-pages</span> &mdash; Some sites have multiple pages to explore</li>
+              </ul>
+              <h3>Key Distribution</h3>
+              <ul>
+                <li><span class="highlight">Deep Wiki #1</span> &mdash; <span class="highlight">2 keys</span></li>
+                <li><span class="highlight">Deep Wiki #2</span> &mdash; <span class="highlight">3 keys</span></li>
+                <li><span class="highlight">Deep Wiki #3</span> &mdash; <span class="highlight">3 keys</span></li>
+                <li><strong>Total: 8 keys</strong> needed to beat the game</li>
+              </ul>
+              <p>Always check the <span class="highlight">source code</span> of every page you visit &mdash; keys and wiki links are often hidden there.</p>
+              <p>The time in the game runs <span class="highlight">2x faster</span> than real time.</p>`,
+              tr: `<p>Oyunda 3 Deep Wiki'ye yayılmış <span class="highlight">60+ web sitesi</span> vardır. Çoğu her zaman açıktır, ancak bazıları saat başı belirli dakikalarda açılır.</p>
+              <p>Her sitede şunlar olabilir:</p>
+              <ul>
+                <li><span class="highlight">Anahtarlar</span> &mdash; Göz önünde, kaynak kodunda veya tık noktalarında</li>
+                <li><span class="highlight">Wiki linkleri</span> &mdash; Deep Wiki #2 veya #3 bağlantısı</li>
+                <li><span class="highlight">Alt sayfalar</span> &mdash; Bazı sitelerin birden çok sayfası vardır</li>
+              </ul>
+              <h3>Anahtar Dağılımı</h3>
+              <ul>
+                <li><span class="highlight">Deep Wiki #1</span> &mdash; <span class="highlight">2 anahtar</span></li>
+                <li><span class="highlight">Deep Wiki #2</span> &mdash; <span class="highlight">3 anahtar</span></li>
+                <li><span class="highlight">Deep Wiki #3</span> &mdash; <span class="highlight">3 anahtar</span></li>
+                <li><strong>Toplam: 8 anahtar</strong> (oyunu bitirmek için gerekli)</li>
+              </ul>
+              <p>Ziyaret ettiğin her sayfanın <span class="highlight">kaynak kodunu</span> kontrol et &mdash; anahtarlar ve wiki linkleri genelde orada gizlidir.</p>
+              <p>Oyunda zaman gerçek zamanın <span class="highlight">2 katı</span> hızında işler.</p>`
+            }
+          },
+          {
+            id: 'web-always', title: { en: 'Always Available', tr: 'Her Zaman Açık' },
+            body: {
+              en: `<p>These sites are accessible at any time:</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:10px;">
+                <div class="web-item">Bug Friendly</div>
+                <div class="web-item">Cleaning Services</div>
+                <div class="web-item">Cry Bitch</div>
+                <div class="web-item">Don't Waste It</div>
+                <div class="web-item">Drone Spy</div>
+                <div class="web-item">EnCrave</div>
+                <div class="web-item">Evidence Locker</div>
+                <div class="web-item">Evil Collection</div>
+                <div class="web-item">Eye</div>
+                <div class="web-item">Father Donald</div>
+                <div class="web-item">Foot Doctor</div>
+                <div class="web-item">Forgive Me</div>
+                <div class="web-item">Fortune Cookie</div>
+                <div class="web-item">Grandma's Fantasy</div>
+                <div class="web-item">Heirloom</div>
+                <div class="web-item">Hidden Pleasures</div>
+                <div class="web-item">I Love Cats</div>
+                <div class="web-item">Is Evil</div>
+                <div class="web-item">Keep Sake</div>
+                <div class="web-item">Kill For Me</div>
+                <div class="web-item">Milk Supply</div>
+                <div class="web-item">Mortal Masks</div>
+                <div class="web-item">Mutilation</div>
+                <div class="web-item">My Gut</div>
+                <div class="web-item">Myriad</div>
+                <div class="web-item">Oneless</div>
+                <div class="web-item">Order Of Nine</div>
+                <div class="web-item">Panty Sales</div>
+                <div class="web-item">Pay To Rape</div>
+                <div class="web-item">Red Triangle</div>
+                <div class="web-item">Scream Bitch</div>
+                <div class="web-item">Share Your Genitals</div>
+                <div class="web-item">St Louis Arch</div>
+                <div class="web-item">Thanks For Visiting</div>
+                <div class="web-item">The Black Waves</div>
+                <div class="web-item">The Bomb Maker</div>
+                <div class="web-item">The Doll Maker</div>
+                <div class="web-item">The End Of NY</div>
+                <div class="web-item">The Granddaddy</div>
+                <div class="web-item">The Grey</div>
+                <div class="web-item">The Hall</div>
+                <div class="web-item">The Light Within</div>
+                <div class="web-item">The Loogaroo</div>
+                <div class="web-item">THE MAGISTRI</div>
+                <div class="web-item">The Prey</div>
+                <div class="web-item">The Rule of Three</div>
+                <div class="web-item">Vacation</div>
+                <div class="web-item">Warehouse 33</div>
+                <div class="web-item">We Rock</div>
+              </div>`,
+              tr: `<p>Bu sitelere her zaman erişilebilir:</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:10px;">
+                <div class="web-item">Bug Friendly</div>
+                <div class="web-item">Cleaning Services</div>
+                <div class="web-item">Cry Bitch</div>
+                <div class="web-item">Don't Waste It</div>
+                <div class="web-item">Drone Spy</div>
+                <div class="web-item">EnCrave</div>
+                <div class="web-item">Evidence Locker</div>
+                <div class="web-item">Evil Collection</div>
+                <div class="web-item">Eye</div>
+                <div class="web-item">Father Donald</div>
+                <div class="web-item">Foot Doctor</div>
+                <div class="web-item">Forgive Me</div>
+                <div class="web-item">Fortune Cookie</div>
+                <div class="web-item">Grandma's Fantasy</div>
+                <div class="web-item">Heirloom</div>
+                <div class="web-item">Hidden Pleasures</div>
+                <div class="web-item">I Love Cats</div>
+                <div class="web-item">Is Evil</div>
+                <div class="web-item">Keep Sake</div>
+                <div class="web-item">Kill For Me</div>
+                <div class="web-item">Milk Supply</div>
+                <div class="web-item">Mortal Masks</div>
+                <div class="web-item">Mutilation</div>
+                <div class="web-item">My Gut</div>
+                <div class="web-item">Myriad</div>
+                <div class="web-item">Oneless</div>
+                <div class="web-item">Order Of Nine</div>
+                <div class="web-item">Panty Sales</div>
+                <div class="web-item">Pay To Rape</div>
+                <div class="web-item">Red Triangle</div>
+                <div class="web-item">Scream Bitch</div>
+                <div class="web-item">Share Your Genitals</div>
+                <div class="web-item">St Louis Arch</div>
+                <div class="web-item">Thanks For Visiting</div>
+                <div class="web-item">The Black Waves</div>
+                <div class="web-item">The Bomb Maker</div>
+                <div class="web-item">The Doll Maker</div>
+                <div class="web-item">The End Of NY</div>
+                <div class="web-item">The Granddaddy</div>
+                <div class="web-item">The Grey</div>
+                <div class="web-item">The Hall</div>
+                <div class="web-item">The Light Within</div>
+                <div class="web-item">The Loogaroo</div>
+                <div class="web-item">THE MAGISTRI</div>
+                <div class="web-item">The Prey</div>
+                <div class="web-item">The Rule of Three</div>
+                <div class="web-item">Vacation</div>
+                <div class="web-item">Warehouse 33</div>
+                <div class="web-item">We Rock</div>
+              </div>`
+            }
+          },
+          {
+            id: 'web-timed', title: { en: 'Time-Restricted', tr: 'Saatli Siteler' },
+            body: {
+              en: `<p>These sites are only available during specific minutes of each hour. Game time runs at 2x speed!</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin-top:10px;">
+                <div class="web-item"><strong>:00 - :14</strong><br>IAMHERE</div>
+                <div class="web-item"><strong>:00 - :29</strong><br>Borrow My Daughter<br>Deep Journal<br>YOU THERE?</div>
+                <div class="web-item"><strong>:30 - :44</strong><br>Ave Satan<br>Fifty Seven<br>Number Station<br>Your Data</div>
+                <div class="web-item"><strong>:45 - :59</strong><br>THANATOS<br>Little Friends</div>
+                <div class="web-item"><strong>:30 - :59</strong><br>Brutal Underground</div>
+              </div>`,
+              tr: `<p>Bu sitelere sadece saat başı belirli dakikalarda erişilebilir. Oyun içi zaman gerçeğin 2 katı hızında!</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin-top:10px;">
+                <div class="web-item"><strong>:00 - :14</strong><br>IAMHERE</div>
+                <div class="web-item"><strong>:00 - :29</strong><br>Borrow My Daughter<br>Deep Journal<br>YOU THERE?</div>
+                <div class="web-item"><strong>:30 - :44</strong><br>Ave Satan<br>Fifty Seven<br>Number Station<br>Your Data</div>
+                <div class="web-item"><strong>:45 - :59</strong><br>THANATOS<br>Little Friends</div>
+                <div class="web-item"><strong>:30 - :59</strong><br>Brutal Underground</div>
+              </div>`
+            }
+          }
+        ]
+      },
+      {
+        id: 'difficulty',
+        title: { en: 'Difficulty', tr: 'Zorluk' },
+        items: [
+          {
+            id: 'normal', title: { en: 'Normal Mode', tr: 'Normal Mod' },
+            body: {
+              en: `<p>The easier difficulty used by most players.</p>
+              <ul>
+                <li>Start with <span class="highlight">10 DosCoin</span></li>
+                <li>Receive introductory calls from Adam</li>
+                <li>Get a <span class="highlight">free remote VPN</span> after Adam's second call</li>
+                <li>Standard enemy aggression</li>
+                <li>Standard hack difficulty (starts easy, gets harder over time)</li>
+              </ul>`,
+              tr: `<p>Çoğu oyuncunun kullandığı daha kolay zorluk.</p>
+              <ul>
+                <li><span class="highlight">10 DosCoin</span> ile başla</li>
+                <li>Adam'dan tanıtım aramaları al</li>
+                <li>Adam'ın ikinci aramasından sonra <span class="highlight">ücretsiz remote VPN</span></li>
+                <li>Standart düşman agresifliği</li>
+                <li>Standart hack zorluğu (kolay başlar, zamanla zorlaşır)</li>
+              </ul>`
+            }
+          },
+          {
+            id: '1337mode', title: { en: '1337 Mode', tr: '1337 Mod' },
+            body: {
+              en: `<p>The hardcore difficulty for experienced players.</p>
+              <ul>
+                <li>Start with only <span class="highlight">1 DosCoin</span> and <span class="highlight">1 backdoor</span></li>
+                <li>No calls or help from Adam</li>
+                <li>All enemies at <span class="highlight">maximum aggression</span> from the start</li>
+                <li>Police timers <span class="highlight">shortened by 30%</span></li>
+                <li>Police shave time off when reconnecting during cooldown</li>
+                <li>All hacks at <span class="highlight">maximum difficulty</span></li>
+                <li>Memory hacks may require external note-taking</li>
+                <li>Hitman (Lucas) active immediately</li>
+                <li>Breather has fixed <span class="highlight">65%</span> spawn chance</li>
+                <li>Window key cue exploit does not work</li>
+              </ul>`,
+              tr: `<p>Deneyimli oyuncular için zorlu mod.</p>
+              <ul>
+                <li>Sadece <span class="highlight">1 DosCoin</span> ve <span class="highlight">1 backdoor</span> ile başla</li>
+                <li>Adam'dan arama veya yardım gelmez</li>
+                <li>Tüm düşmanlar baştan <span class="highlight">maksimum agresif</span></li>
+                <li>Polis süreleri <span class="highlight">%30 kısaltılmış</span></li>
+                <li>Bekleme sırasında yeniden bağlanınca polis süre keser</li>
+                <li>Tüm hack'ler <span class="highlight">maksimum zorlukta</span></li>
+                <li>Hafıza hack'leri için harici not alma gerekebilir</li>
+                <li>Hitman (Lucas) hemen aktif</li>
+                <li>Breather sabit <span class="highlight">%65</span> spawn şansı</li>
+                <li>Pencere anahtar ipucu exploit'i çalışmaz</li>
+              </ul>`
+            }
+          }
+        ]
+      }
+    ];
+
+    // ─── STATE ───
+    let activeCategory = 'computer';
+    let activeItem = 'ann';
+
+    // ─── DOM REFS ───
+    const navbarEl = document.getElementById('navbar');
+    const sidebarEl = document.getElementById('sidebar');
+    const contentEl = document.getElementById('content');
+
+    // ─── RENDER ───
+    function renderAll() {
+      const l = lang.current;
+
+      // topbar
+      document.getElementById('top-sub').textContent = t('topSub');
+      document.getElementById('nav-home').textContent = t('navHome');
+      document.getElementById('nav-sheet').textContent = t('navSheet');
+      document.getElementById('lang-en').classList.toggle('active', l === 'en');
+      document.getElementById('lang-tr').classList.toggle('active', l === 'tr');
+
+      // navbar
+      navbarEl.innerHTML = categories.map(c =>
+        `<button class="${c.id === activeCategory ? 'active' : ''}" data-cat="${c.id}">${c.title[l]}</button>`
+      ).join('');
+
+      // sidebar
+      const cat = categories.find(c => c.id === activeCategory);
+      if (cat) {
+        sidebarEl.innerHTML = `<h3>${cat.title[l]}</h3>` +
+          cat.items.map(item =>
+            `<a class="${item.id === activeItem ? 'active' : ''}" data-item="${item.id}">${item.title[l]}</a>`
+          ).join('');
+      }
+
+      // content
+      const foundCat = categories.find(c => c.id === activeCategory);
+      const foundItem = foundCat?.items.find(i => i.id === activeItem);
+      if (foundItem) {
+        contentEl.innerHTML = `<div class="main-section"><h2>${foundItem.title[l]}</h2>${foundItem.body[l]}</div>`;
+      } else {
+        contentEl.innerHTML = `<div class="empty-state">${t('selectTopic')}</div>`;
+      }
+    }
+
+    // ─── EVENTS ───
+    document.addEventListener('click', e => {
+      // navbar click
+      const catBtn = e.target.closest('[data-cat]');
+      if (catBtn) {
+        activeCategory = catBtn.dataset.cat;
+        const cat = categories.find(c => c.id === activeCategory);
+        if (cat?.items.length) activeItem = cat.items[0].id;
+        renderAll();
+        return;
+      }
+
+      // sidebar click
+      const itemLink = e.target.closest('[data-item]');
+      if (itemLink) {
+        activeItem = itemLink.dataset.item;
+        renderAll();
+        return;
+      }
+    });
+
+    document.getElementById('lang-en').addEventListener('click', () => lang.set('en'));
+    document.getElementById('lang-tr').addEventListener('click', () => lang.set('tr'));
+
+    renderAll();
+  </script>
+</body>
+</html>
